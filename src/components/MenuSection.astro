@@ -8,64 +8,74 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 
 <section id="cardapio" class="bg-cream py-14 sm:py-20">
 	<div class="mx-auto max-w-6xl px-4 sm:px-6">
-		<div class="mx-auto max-w-2xl text-center">
-			<h2 class="font-display text-3xl font-bold text-green sm:text-4xl">Nosso cardápio</h2>
-			<p class="mt-3 text-base text-ink-muted sm:text-lg">
-				Escolha se quer os salgadinhos já fritos ou congelados para fazer em casa. Selecione a
-				quantidade e chame direto no WhatsApp.
-			</p>
-		</div>
-
-		<div class="mt-8 flex flex-col items-center gap-3">
-			<div
-				role="tablist"
-				aria-label="Tipo de preparo dos salgadinhos"
-				class="inline-flex gap-1 rounded-full border border-green/15 bg-paper p-1.5 shadow-sm"
-			>
-				<button
-					type="button"
-					role="tab"
-					id="tab-frito"
-					aria-selected="true"
-					tabindex="0"
-					data-prep-tab="frito"
-					class="min-h-[44px] rounded-full px-6 py-2 text-sm font-semibold transition-colors aria-selected:bg-green aria-selected:text-cream aria-[selected=false]:bg-transparent aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:bg-lime/45 aria-[selected=false]:hover:text-green sm:text-base"
-				>
-					Fritos
-				</button>
-				<button
-					type="button"
-					role="tab"
-					id="tab-congelado"
-					aria-selected="false"
-					tabindex="-1"
-					data-prep-tab="congelado"
-					class="min-h-[44px] rounded-full px-6 py-2 text-sm font-semibold transition-colors aria-selected:bg-green aria-selected:text-cream aria-[selected=false]:bg-transparent aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:bg-lime/45 aria-[selected=false]:hover:text-green sm:text-base"
-				>
-					Congelados
-				</button>
+		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+			<div class="max-w-xl">
+				<h2 class="font-display text-3xl font-bold text-green sm:text-4xl">Cardápio</h2>
+				<p class="mt-2.5 text-base text-ink-muted sm:text-lg">
+					Escolha se quer já fritos ou congelados, marque a quantidade e mande no WhatsApp.
+				</p>
 			</div>
 
-			<p
-				id="menu-price-summary"
-				aria-live="polite"
-				class="text-center text-sm font-medium text-ink-muted"
-			>
-				Fritos na hora: 25 un. por {formatBRL(PRICES.frito[25])} · 50 un. por{' '}
-				{formatBRL(PRICES.frito[50])} · 100 un. por {formatBRL(PRICES.frito[100])}
-			</p>
+			<div class="flex flex-col items-start gap-2.5 lg:items-end">
+				<div
+					role="tablist"
+					aria-label="Tipo de preparo dos salgadinhos"
+					class="relative grid grid-cols-2 rounded-full border border-green/15 bg-paper p-1.5 shadow-sm"
+				>
+					<span
+						data-tab-pill
+						aria-hidden="true"
+						style="transform: translateX(0%);"
+						class="pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 w-[calc(50%-6px)] rounded-full bg-green shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+					></span>
+
+					<button
+						type="button"
+						role="tab"
+						id="tab-frito"
+						aria-selected="true"
+						tabindex="0"
+						data-prep-tab="frito"
+						data-tab-index="0"
+						class="relative z-10 min-h-[44px] rounded-full px-6 py-2 text-sm font-semibold transition-colors duration-150 active:scale-[0.98] aria-selected:text-cream aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:text-green sm:text-base"
+					>
+						Fritos
+					</button>
+					<button
+						type="button"
+						role="tab"
+						id="tab-congelado"
+						aria-selected="false"
+						tabindex="-1"
+						data-prep-tab="congelado"
+						data-tab-index="1"
+						class="relative z-10 min-h-[44px] rounded-full px-6 py-2 text-sm font-semibold transition-colors duration-150 active:scale-[0.98] aria-selected:text-cream aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:text-green sm:text-base"
+					>
+						Congelados
+					</button>
+				</div>
+
+				<p
+					id="menu-price-summary"
+					aria-live="polite"
+					class="text-sm font-medium text-ink-muted lg:text-right"
+				>
+					Fritos na hora: 25 un. por {formatBRL(PRICES.frito[25])} · 50 un. por{' '}
+					{formatBRL(PRICES.frito[50])} · 100 un. por {formatBRL(PRICES.frito[100])}
+				</p>
+			</div>
 		</div>
 
 		<div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{
-				FLAVORS.map((flavor) => (
-					<FlavorCard flavor={flavor} defaultType="frito" defaultQuantity={50} />
+				FLAVORS.map((flavor, index) => (
+					<FlavorCard flavor={flavor} index={index} defaultType="frito" defaultQuantity={50} />
 				))
 			}
 		</div>
 
-		<p class="mt-8 text-center text-sm text-ink-muted">
-			Quer consultar outros sabores ou montar uma bandeja variada? É só chamar no WhatsApp.
+		<p class="mt-8 text-sm text-ink-muted">
+			Quer consultar outros sabores ou montar uma bandeja misturada? É só chamar no WhatsApp.
 		</p>
 	</div>
 </section>
@@ -75,6 +85,7 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 		const prices = JSON.parse(serializedPrices)
 		const labels = JSON.parse(serializedLabels)
 		const tabs = Array.from(document.querySelectorAll('[data-prep-tab]'))
+		const tabPill = document.querySelector('[data-tab-pill]')
 		const cards = Array.from(document.querySelectorAll('[data-flavor-card]'))
 		const summaryEl = document.getElementById('menu-price-summary')
 
@@ -89,7 +100,14 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 			return `https://wa.me/5521965929920?text=${encodeURIComponent(msg)}`
 		}
 
-		const updateCard = (card) => {
+		const triggerBump = (el) => {
+			if (!el) return
+			el.classList.remove('price-bump')
+			void el.offsetWidth
+			el.classList.add('price-bump')
+		}
+
+		const updateCard = (card, animatePrice = false) => {
 			const flavor = card.getAttribute('data-flavor-name') || 'Salgadinho'
 			const qty = Number(card.getAttribute('data-selected-qty') || '50')
 			const price = prices[activeType]?.[qty] ?? 0
@@ -99,6 +117,7 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 			const priceEl = card.querySelector('[data-card-price]')
 			if (priceEl) {
 				priceEl.textContent = priceFormatted
+				if (animatePrice) triggerBump(priceEl)
 			}
 
 			const orderLink = card.querySelector('[data-order-link]')
@@ -110,18 +129,30 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 				)
 			}
 
+			const qtyPill = card.querySelector('[data-qty-pill]')
 			card.querySelectorAll('[data-qty-btn]').forEach((btn) => {
 				const btnQty = Number(btn.getAttribute('data-qty'))
-				btn.setAttribute('aria-pressed', btnQty === qty ? 'true' : 'false')
+				const isSelected = btnQty === qty
+				btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false')
+				if (isSelected && qtyPill) {
+					const idx = Number(btn.getAttribute('data-qty-index') || '0')
+					qtyPill.style.transform = `translateX(${idx * 100}%)`
+				}
 			})
 		}
 
 		const setActiveType = (nextType) => {
+			if (nextType === activeType) return
 			activeType = nextType
+
 			tabs.forEach((tab) => {
 				const isSelected = tab.getAttribute('data-prep-tab') === nextType
 				tab.setAttribute('aria-selected', isSelected ? 'true' : 'false')
 				tab.setAttribute('tabindex', isSelected ? '0' : '-1')
+				if (isSelected && tabPill) {
+					const idx = Number(tab.getAttribute('data-tab-index') || '0')
+					tabPill.style.transform = `translateX(${idx * 100}%)`
+				}
 			})
 
 			if (summaryEl && prices[nextType]) {
@@ -129,7 +160,12 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 				summaryEl.textContent = `${labels[nextType]}: 25 un. por ${formatBRL(p[25])} · 50 un. por ${formatBRL(p[50])} · 100 un. por ${formatBRL(p[100])}`
 			}
 
-			cards.forEach(updateCard)
+			cards.forEach((card) => {
+				card.classList.remove('card-swap')
+				void card.offsetWidth
+				card.classList.add('card-swap')
+				updateCard(card, true)
+			})
 		}
 
 		tabs.forEach((tab, index) => {
@@ -159,9 +195,9 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 			card.querySelectorAll('[data-qty-btn]').forEach((btn) => {
 				btn.addEventListener('click', () => {
 					const qty = btn.getAttribute('data-qty')
-					if (qty) {
+					if (qty && qty !== card.getAttribute('data-selected-qty')) {
 						card.setAttribute('data-selected-qty', qty)
-						updateCard(card)
+						updateCard(card, true)
 					}
 				})
 			})

@@ -1,6 +1,6 @@
 export const SITE = {
 	name: 'Salgadinhos da Drica',
-	tagline: 'Salgadinhos caseiros · Santa Cruz, RJ',
+	tagline: 'Santa Cruz, RJ · Encomendas pelo WhatsApp',
 	url: 'https://site-salgados.vercel.app',
 	whatsappNumber: '5521965929920',
 	phoneRaw: '+5521965929920',
@@ -11,10 +11,10 @@ export const SITE = {
 	instagramUrl: 'https://www.instagram.com/salgadinhos.dadrica/',
 	serviceInfo: {
 		paymentAndDelivery: 'Pagamento e entrega combinados no WhatsApp',
-		hours: 'Atendimento por encomenda com horários combinados no WhatsApp',
-		leadTime: 'Combine a data e o horário da sua encomenda pelo WhatsApp',
-		delivery: 'Retirada em Santa Cruz ou entrega combinada no atendimento',
-		minimumAndDeposit: 'Condições de reserva informadas na hora do pedido'
+		hours: 'Horários combinados direto pelo WhatsApp',
+		leadTime: 'Combine o dia e o horário pelo WhatsApp',
+		delivery: 'Retirada em Santa Cruz ou entrega combinada',
+		minimumAndDeposit: 'Condições do pedido passadas na conversa'
 	}
 } as const
 

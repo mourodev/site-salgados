@@ -47,7 +47,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'coxinha',
 		name: 'Coxinha',
-		description: 'Massa leve com frango desfiado bem temperado.',
+		description: 'Frango desfiado temperado na hora.',
 		badge: 'Mais pedido',
 		image: coxinhaImg,
 		imageAlt: 'Coxinhas caseiras douradas em prato claro com uma partida ao meio',
@@ -56,7 +56,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'quibe',
 		name: 'Quibe',
-		description: 'Casquinha crocante e tempero caseiro na medida.',
+		description: 'Carne bem temperada e casquinha crocante.',
 		image: quibeImg,
 		imageAlt: 'Quibes fritos caseiros servidos com folhas de hortelã e limão',
 		isIllustrative: true
@@ -64,7 +64,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'bolinha-de-queijo',
 		name: 'Bolinha de Queijo',
-		description: 'Massa sequinha com recheio de queijo derretido.',
+		description: 'Queijo derretido por dentro, sequinha por fora.',
 		badge: 'Sucesso nas festas',
 		image: bolinhaQueijoImg,
 		imageAlt: 'Bolinhas de queijo douradas em prato claro com uma aberta mostrando o queijo',
@@ -73,7 +73,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'mini-pizza',
 		name: 'Mini Pizza',
-		description: 'Molho caseiro, queijo derretido e orégano.',
+		description: 'Molho de tomate, queijo derretido e orégano.',
 		image: miniPizzaImg,
 		imageAlt: 'Mini pizzas caseiras assadas com queijo derretido e orégano',
 		isIllustrative: true
@@ -81,7 +81,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'croquete-de-calabresa',
 		name: 'Croquete de Calabresa',
-		description: 'Calabresa cremosa com empanado bem crocante.',
+		description: 'Recheio de calabresa com empanado crocante.',
 		image: croqueteCalabresaImg,
 		imageAlt: 'Croquetes de calabresa empanados e dourados em travessa clara',
 		isIllustrative: true
@@ -89,7 +89,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'enroladinho-de-salsicha',
 		name: 'Enroladinho de Salsicha',
-		description: 'Clássico de festa dourado na medida certa.',
+		description: 'Salsicha envolvida na massa douradinha.',
 		image: enroladinhoSalsichaImg,
 		imageAlt: 'Enroladinhos de salsicha caseiros dourados em prato claro',
 		isIllustrative: true

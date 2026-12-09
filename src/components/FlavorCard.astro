@@ -7,12 +7,14 @@ import { buildOrderMessage, buildWhatsAppUrl } from '../data/site'
 
 interface Props {
 	flavor: FlavorItem
+	index?: number
 	defaultType?: PreparationType
 	defaultQuantity?: QuantityOption
 }
 
-const { flavor, defaultType = 'frito', defaultQuantity = 50 } = Astro.props
+const { flavor, index = 0, defaultType = 'frito', defaultQuantity = 50 } = Astro.props
 
+const initialQtyIndex = Math.max(0, QUANTITY_OPTIONS.indexOf(defaultQuantity))
 const initialPrice = PRICES[defaultType][defaultQuantity]
 const initialPriceText = formatBRL(initialPrice)
 const initialOrderUrl = buildWhatsAppUrl(
@@ -29,6 +31,7 @@ const initialOrderUrl = buildWhatsAppUrl(
 	data-flavor-card
 	data-flavor-name={flavor.name}
 	data-selected-qty={defaultQuantity}
+	style={`--card-index: ${index};`}
 	class="flex flex-col overflow-hidden rounded-[22px] border border-green/10 bg-paper shadow-card transition-shadow duration-200 hover:shadow-card-hover"
 >
 	<div class="relative aspect-[4/3] w-full overflow-hidden bg-cream">
@@ -68,20 +71,28 @@ const initialOrderUrl = buildWhatsAppUrl(
 
 		<div class="space-y-4">
 			<div
-				class="grid grid-cols-3 gap-1 rounded-xl border border-green/15 bg-cream p-1"
+				class="relative grid grid-cols-3 gap-1 rounded-xl border border-green/15 bg-cream p-1"
 				role="group"
 				aria-label={`Quantidade de ${flavor.name}`}
 			>
+				<span
+					data-qty-pill
+					aria-hidden="true"
+					style={`transform: translateX(${initialQtyIndex * 100}%);`}
+					class="pointer-events-none absolute bottom-1 left-1 top-1 w-[calc((100%-8px)/3)] rounded-lg bg-green shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+				></span>
+
 				{
-					QUANTITY_OPTIONS.map((qty) => {
+					QUANTITY_OPTIONS.map((qty, qtyIdx) => {
 						const isSelected = qty === defaultQuantity
 						return (
 							<button
 								type="button"
 								data-qty-btn
 								data-qty={qty}
+								data-qty-index={qtyIdx}
 								aria-pressed={isSelected ? 'true' : 'false'}
-								class="min-h-[44px] whitespace-nowrap rounded-lg px-2 text-sm font-semibold transition-colors aria-pressed:bg-green aria-pressed:text-cream aria-pressed:shadow-sm aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-ink aria-[pressed=false]:hover:bg-lime/50 aria-[pressed=false]:hover:text-green"
+								class="relative z-10 min-h-[44px] whitespace-nowrap rounded-lg px-2 text-sm font-semibold transition-colors duration-150 active:scale-[0.97] aria-pressed:text-cream aria-[pressed=false]:text-ink aria-[pressed=false]:hover:text-green"
 							>
 								{qty} un.
 							</button>
@@ -101,7 +112,7 @@ const initialOrderUrl = buildWhatsAppUrl(
 					rel="noopener noreferrer"
 					data-order-link
 					aria-label={`Pedir ${defaultQuantity} unidades de ${flavor.name} (${PREPARATION_LABELS[defaultType]}) no WhatsApp`}
-					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-whatsapp-ink shadow-sm transition-transform hover:brightness-95 active:scale-[0.98]"
+					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-whatsapp-ink shadow-sm transition-transform duration-150 hover:brightness-95 active:scale-[0.97]"
 				>
 					<Icon name="whatsapp" size={18} aria-hidden="true" />
 					<span>Pedir este</span>

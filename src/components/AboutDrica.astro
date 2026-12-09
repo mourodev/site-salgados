@@ -1,63 +1,41 @@
 ---
-import { Picture } from 'astro:assets'
-import aboutImg from '../assets/instagram/insta-4.jpg'
+import { Icon } from 'astro-icon/components'
+import { DEFAULT_WHATSAPP_URL, SITE } from '../data/site'
 ---
 
-<section id="sobre" class="bg-cream py-14 sm:py-20">
-	<div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-		<div class="order-2 lg:order-1 lg:col-span-5">
-			<div
-				class="relative overflow-hidden rounded-[24px] border border-green/10 bg-paper p-5 shadow-card sm:p-6"
-			>
-				<div class="relative aspect-square overflow-hidden rounded-2xl bg-lime/35">
-					<Picture
-						src={aboutImg}
-						alt="Salgadinhos caseiros da Drica preparados em pequenos lotes"
-						formats={['avif', 'webp']}
-						widths={[400, 720]}
-						sizes="(max-width: 1024px) 90vw, 40vw"
-						loading="lazy"
-						decoding="async"
-						class="h-full w-full object-cover"
-					/>
-					<span
-						class="absolute bottom-2.5 right-2.5 rounded-full bg-paper/90 px-2.5 py-0.5 text-[11px] font-medium text-ink-muted shadow-sm ring-1 ring-green/10"
-					>
-						Foto ilustrativa
-					</span>
-				</div>
-				<p class="mt-3 text-center text-xs text-ink-muted">
-					Salgadinhos preparados em pequenos lotes em Santa Cruz, RJ
-				</p>
-			</div>
-		</div>
-
-		<div class="order-1 space-y-5 lg:order-2 lg:col-span-7">
+{/* Variação A: Bilhete de Cozinha (tipografia assimétrica sem foto) */}
+<section id="sobre" class="border-t border-green/10 bg-cream py-14 sm:py-20">
+	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+		<div class="space-y-3 lg:col-span-5">
 			<p class="font-hand text-3xl text-leaf">Feito com carinho</p>
 			<h2 class="font-display text-3xl font-bold leading-tight text-green sm:text-4xl">
-				Receita caseira em Santa Cruz, RJ
+				Da nossa cozinha para a sua mesa
 			</h2>
-			<p class="text-base leading-relaxed text-ink-muted sm:text-lg">
-				Os salgadinhos da Drica nascem na cozinha de casa, com massa leve, recheio bem temperado e
-				preparo cuidadoso para cada encomenda.
+			<p class="pt-1 text-sm text-ink-muted">{SITE.address}</p>
+		</div>
+
+		<div class="space-y-4 lg:col-span-7">
+			{/* Espaço para adicionar história pessoal ou ano de início da Drica, se quiser */}
+			<p class="text-base leading-relaxed text-ink sm:text-lg">
+				Os salgadinhos são feitos em casa, aqui no Conjunto Guandu Velho, por encomenda e em lotes
+				pequenos.
 			</p>
 			<p class="text-base leading-relaxed text-ink-muted sm:text-lg">
-				Você pode pedir a bandeja já pronta, com salgadinhos caseiros, fritos na hora para a festa,
-				ou levar congelados para fritar em casa no momento que preferir.
+				Você escolhe se quer pegar fritos na hora, quentinhos para servir, ou congelados para fritar
+				em casa quando preferir. O atendimento é direto comigo pelo WhatsApp.
 			</p>
 
-			<ul class="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-				<li
-					class="rounded-2xl border border-green/10 bg-paper px-4 py-3 text-sm font-medium text-ink"
+			<div class="pt-2">
+				<a
+					href={DEFAULT_WHATSAPP_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-green/25 bg-paper px-5 py-2.5 text-sm font-semibold text-green transition-colors duration-150 hover:bg-green hover:text-cream active:scale-[0.97]"
 				>
-					Preparo caseiro em pequenos lotes
-				</li>
-				<li
-					class="rounded-2xl border border-green/10 bg-paper px-4 py-3 text-sm font-medium text-ink"
-				>
-					Opções fritas na hora ou congeladas
-				</li>
-			</ul>
+					<Icon name="whatsapp" size={18} aria-hidden="true" />
+					<span>Falar com a Drica no WhatsApp</span>
+				</a>
+			</div>
 		</div>
 	</div>
 </section>
