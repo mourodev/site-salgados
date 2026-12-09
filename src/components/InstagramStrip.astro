@@ -26,26 +26,38 @@ const gallery = [
 ] as const
 ---
 
-<section class="bg-cream py-14 sm:py-16">
+<section id="instagram" class="border-t border-green/10 bg-paper py-14 sm:py-16">
 	<div class="mx-auto max-w-6xl px-4 sm:px-6">
-		<div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+		<div class="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
 			<div>
 				<h2 class="font-display text-2xl font-bold text-green sm:text-3xl">
 					Acompanhe no Instagram
 				</h2>
 				<p class="mt-1.5 text-sm text-ink-muted sm:text-base">
-					Fornadas do dia, encomendas de festa e novidades em {SITE.instagramHandle}.
+					Fornadas do dia, encomendas e comentários reais de clientes no destaque "os Feedbacks" em {
+						SITE.instagramHandle
+					}.
 				</p>
 			</div>
 
-			<a
-				href={SITE.instagramUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex min-h-[44px] items-center rounded-full bg-lime px-5 py-2 text-sm font-semibold text-green transition-colors hover:bg-green hover:text-cream"
-			>
-				Seguir {SITE.instagramHandle}
-			</a>
+			<div class="flex flex-wrap items-center gap-3">
+				<a
+					href={SITE.instagramUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-[44px] items-center rounded-full border border-green/25 px-5 py-2 text-sm font-semibold text-green transition-colors hover:bg-green hover:text-cream"
+				>
+					Ver destaque "os Feedbacks"
+				</a>
+				<a
+					href={SITE.instagramUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-[44px] items-center rounded-full bg-lime px-5 py-2 text-sm font-semibold text-green transition-colors hover:bg-green hover:text-cream"
+				>
+					Seguir {SITE.instagramHandle}
+				</a>
+			</div>
 		</div>
 
 		<div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -56,7 +68,7 @@ const gallery = [
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`Ver publicações no Instagram (${photo.alt})`}
-						class="group relative aspect-square overflow-hidden rounded-[20px] border border-green/10 bg-paper shadow-sm transition-shadow hover:shadow-card"
+						class="group relative aspect-square overflow-hidden rounded-[20px] border border-green/10 bg-cream shadow-sm transition-shadow hover:shadow-card"
 					>
 						<Picture
 							src={photo.src}

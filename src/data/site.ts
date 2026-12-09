@@ -22,7 +22,6 @@ export const NAV_LINKS = [
 	{ label: 'Cardápio', href: '#cardapio' },
 	{ label: 'Como pedir', href: '#como-pedir' },
 	{ label: 'Sobre', href: '#sobre' },
-	{ label: 'Avaliações', href: '#avaliacoes' },
 	{ label: 'Contato', href: '#contato' }
 ] as const
 
