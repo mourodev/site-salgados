@@ -1,22 +1,93 @@
 ---
+import '../styles/global.css'
+import { SITE } from '../data/site'
+
 interface Props {
-	title: string
+	title?: string
+	description?: string
 }
 
-const { title } = Astro.props
+const {
+	title = `${SITE.name} | Salgadinhos caseiros em Santa Cruz, RJ`,
+	description = 'Salgadinhos caseiros fritos na hora ou congelados em Santa Cruz, RJ. Coxinha, quibe, bolinha de queijo, mini pizza, croquete e enroladinho. Peça pelo WhatsApp.'
+} = Astro.props
+
+const canonicalUrl = new URL('/', SITE.url).toString()
+const ogImageUrl = new URL('/og-image.png', SITE.url).toString()
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'FoodEstablishment',
+	name: SITE.name,
+	description,
+	url: canonicalUrl,
+	image: ogImageUrl,
+	telephone: SITE.phoneRaw,
+	email: SITE.email,
+	servesCuisine: 'Salgados brasileiros caseiros',
+	priceRange: 'R$ 10 - R$ 45',
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Conjunto Guandu Velho, João 23',
+		addressLocality: 'Santa Cruz',
+		addressRegion: 'RJ',
+		addressCountry: 'BR'
+	},
+	sameAs: [SITE.instagramUrl]
+}
 ---
 
 <!doctype html>
 <html lang="pt-BR">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Astro description" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png/x-icon" href="/favicon.png" />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta name="theme-color" content="#FFF7E8" />
+		<meta name="generator" content={Astro.generator} />
+
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="pt_BR" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Logo Salgadinhos da Drica e bandeja de salgadinhos fritos na hora"
+		/>
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&display=swap"
+		/>
+
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
-	<body class="relaxed leading-normal antialiased">
+	<body class="bg-cream font-sans leading-relaxed text-ink antialiased selection:bg-lime selection:text-ink">
+		<a
+			href="#conteudo-principal"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-green focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lg"
+		>
+			Pular para o conteúdo
+		</a>
 		<slot />
 	</body>
 </html>

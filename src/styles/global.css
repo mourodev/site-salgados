@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--color-cream: #fff7e8;
+	--color-paper: #ffffff;
+	--color-green: #205c33;
+	--color-green-deep: #174425;
+	--color-leaf: #4c9a52;
+	--color-lime: #dce8b0;
+	--color-gold: #f2b705;
+	--color-red: #d9382b;
+	--color-ink: #23281f;
+	--color-ink-muted: #4a5243;
+	--color-whatsapp: #25d366;
+	--color-whatsapp-ink: #0f2b17;
+}
+
+html {
+	scroll-behavior: smooth;
+	background-color: var(--color-cream);
+	color: var(--color-ink);
+}
+
+body {
+	overflow-x: clip;
+}
+
+:target {
+	scroll-margin-top: 88px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-green);
+	outline-offset: 3px;
+}
+
+.focus-light:focus-visible {
+	outline-color: var(--color-cream);
+}
+
+@keyframes marquee-scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.animate-marquee {
+	display: flex;
+	width: max-content;
+	animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.animate-marquee {
+		animation: none !important;
+		width: auto;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+}
