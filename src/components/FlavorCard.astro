@@ -36,11 +36,11 @@ const initialOrderUrl = buildWhatsAppUrl(
 			src={flavor.image}
 			alt={flavor.imageAlt}
 			formats={['avif', 'webp']}
-			widths={[360, 600]}
+			widths={[400, 720]}
 			sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
 			loading="lazy"
 			decoding="async"
-			class="h-full w-full object-contain p-4"
+			class="h-full w-full object-cover"
 		/>
 
 		{
@@ -52,8 +52,8 @@ const initialOrderUrl = buildWhatsAppUrl(
 		}
 
 		{
-			flavor.photoPending && (
-				<span class="absolute bottom-2.5 right-3 rounded-full bg-paper/90 px-2.5 py-0.5 text-[11px] font-medium text-ink-muted ring-1 ring-green/10">
+			flavor.isIllustrative && (
+				<span class="absolute bottom-2.5 right-3 rounded-full bg-paper/90 px-2.5 py-0.5 text-[11px] font-medium text-ink-muted shadow-sm ring-1 ring-green/10">
 					Foto ilustrativa
 				</span>
 			)

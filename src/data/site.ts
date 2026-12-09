@@ -9,13 +9,12 @@ export const SITE = {
 	address: 'Conjunto Guandu Velho, João 23, Santa Cruz, RJ',
 	instagramHandle: '@salgadinhos.dadrica',
 	instagramUrl: 'https://www.instagram.com/salgadinhos.dadrica/',
-	// [CONFIRMAR: dados de pagamento PIX, horários de atendimento, prazo de encomenda, área/taxa de entrega, pedido mínimo e sinal]
-	confirmations: {
-		pix: '[CONFIRMAR: PIX]',
-		hours: '[CONFIRMAR: horários de atendimento]',
-		leadTime: '[CONFIRMAR: prazo de encomenda]',
-		delivery: '[CONFIRMAR: área e taxa de entrega]',
-		minimumAndDeposit: '[CONFIRMAR: pedido mínimo e sinal]'
+	serviceInfo: {
+		paymentAndDelivery: 'Pagamento e entrega combinados no WhatsApp',
+		hours: 'Atendimento por encomenda com horários combinados no WhatsApp',
+		leadTime: 'Combine a data e o horário da sua encomenda pelo WhatsApp',
+		delivery: 'Retirada em Santa Cruz ou entrega combinada no atendimento',
+		minimumAndDeposit: 'Condições de reserva informadas na hora do pedido'
 	}
 } as const
 

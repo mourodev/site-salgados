@@ -51,9 +51,9 @@ const steps = [
 		<div class="mt-8 rounded-[22px] border border-green/15 bg-lime/45 p-5 text-sm text-ink sm:p-6">
 			<p class="font-semibold text-green">Combinados de encomenda</p>
 			<ul class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-				<li>Prazo de encomenda: {SITE.confirmations.leadTime}</li>
-				<li>Entrega e taxa: {SITE.confirmations.delivery}</li>
-				<li>Pedido mínimo e sinal: {SITE.confirmations.minimumAndDeposit}</li>
+				<li>{SITE.serviceInfo.leadTime}</li>
+				<li>{SITE.serviceInfo.delivery}</li>
+				<li>{SITE.serviceInfo.minimumAndDeposit}</li>
 			</ul>
 		</div>
 	</div>
