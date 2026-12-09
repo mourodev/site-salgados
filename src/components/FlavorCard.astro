@@ -60,58 +60,40 @@ const initialOrderUrl = buildWhatsAppUrl(
 		}
 	</div>
 
-	<div class="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
-		<div class="space-y-1.5">
-			<h3 class="font-display text-xl font-bold text-green sm:text-2xl">{flavor.name}</h3>
-			<p class="text-sm leading-relaxed text-ink-muted">{flavor.description}</p>
+	<div class="flex flex-1 flex-col justify-between gap-4 p-5">
+		<div class="space-y-1">
+			<h3 class="font-display text-xl font-bold text-green">{flavor.name}</h3>
+			<p class="line-clamp-1 text-sm text-ink-muted">{flavor.description}</p>
 		</div>
 
 		<div class="space-y-4">
-			<div>
-				<p class="mb-2 text-xs font-semibold tracking-wide text-ink-muted">Escolha a quantidade</p>
-				<div
-					class="grid grid-cols-3 gap-2"
-					role="group"
-					aria-label={`Quantidade de ${flavor.name}`}
-				>
-					{
-						QUANTITY_OPTIONS.map((qty) => {
-							const isSelected = qty === defaultQuantity
-							return (
-								<button
-									type="button"
-									data-qty-btn
-									data-qty={qty}
-									aria-pressed={isSelected ? 'true' : 'false'}
-									class:list={[
-										'relative flex min-h-[44px] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-sm font-semibold transition-colors aria-[pressed=false]:hover:border-green aria-[pressed=false]:hover:bg-lime/40',
-										isSelected
-											? 'border-green bg-green text-cream'
-											: 'border-green/20 bg-cream/60 text-ink'
-									]}
-								>
-									<span>{qty} un.</span>
-									{qty === 100 && (
-										<span class="mt-0.5 rounded-full bg-gold px-1.5 py-0.5 text-[10px] font-bold leading-none text-ink">
-											Melhor para festas
-										</span>
-									)}
-								</button>
-							)
-						})
-					}
-				</div>
+			<div
+				class="grid grid-cols-3 gap-1 rounded-xl border border-green/15 bg-cream p-1"
+				role="group"
+				aria-label={`Quantidade de ${flavor.name}`}
+			>
+				{
+					QUANTITY_OPTIONS.map((qty) => {
+						const isSelected = qty === defaultQuantity
+						return (
+							<button
+								type="button"
+								data-qty-btn
+								data-qty={qty}
+								aria-pressed={isSelected ? 'true' : 'false'}
+								class="min-h-[44px] whitespace-nowrap rounded-lg px-2 text-sm font-semibold transition-colors aria-pressed:bg-green aria-pressed:text-cream aria-pressed:shadow-sm aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-ink aria-[pressed=false]:hover:bg-lime/50 aria-[pressed=false]:hover:text-green"
+							>
+								{qty} un.
+							</button>
+						)
+					})
+				}
 			</div>
 
-			<div class="flex items-center justify-between gap-3 border-t border-green/10 pt-4">
-				<div>
-					<p data-card-type-label class="text-xs font-medium text-ink-muted">
-						{PREPARATION_LABELS[defaultType]} · <span data-card-qty-label>{defaultQuantity}</span> un.
-					</p>
-					<p data-card-price class="font-display text-2xl font-bold text-green">
-						{initialPriceText}
-					</p>
-				</div>
+			<div class="flex items-center justify-between gap-3 pt-1">
+				<p data-card-price class="font-display text-2xl font-bold tabular-nums text-green">
+					{initialPriceText}
+				</p>
 
 				<a
 					href={initialOrderUrl}
@@ -119,7 +101,7 @@ const initialOrderUrl = buildWhatsAppUrl(
 					rel="noopener noreferrer"
 					data-order-link
 					aria-label={`Pedir ${defaultQuantity} unidades de ${flavor.name} (${PREPARATION_LABELS[defaultType]}) no WhatsApp`}
-					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-whatsapp-ink shadow-sm transition-transform hover:brightness-95 active:scale-[0.98]"
+					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-whatsapp-ink shadow-sm transition-transform hover:brightness-95 active:scale-[0.98]"
 				>
 					<Icon name="whatsapp" size={18} aria-hidden="true" />
 					<span>Pedir este</span>

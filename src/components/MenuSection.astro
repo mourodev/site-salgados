@@ -20,15 +20,16 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 			<div
 				role="tablist"
 				aria-label="Tipo de preparo dos salgadinhos"
-				class="inline-flex rounded-full border border-green/15 bg-paper p-1.5 shadow-sm"
+				class="inline-flex gap-1 rounded-full border border-green/15 bg-paper p-1.5 shadow-sm"
 			>
 				<button
 					type="button"
 					role="tab"
 					id="tab-frito"
 					aria-selected="true"
+					tabindex="0"
 					data-prep-tab="frito"
-					class="min-h-[44px] rounded-full bg-green px-6 py-2 text-sm font-semibold text-cream transition-colors sm:text-base"
+					class="min-h-[44px] rounded-full px-6 py-2 text-sm font-semibold transition-colors aria-selected:bg-green aria-selected:text-cream aria-[selected=false]:bg-transparent aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:bg-lime/45 aria-[selected=false]:hover:text-green sm:text-base"
 				>
 					Fritos
 				</button>
@@ -39,7 +40,7 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 					aria-selected="false"
 					tabindex="-1"
 					data-prep-tab="congelado"
-					class="min-h-[44px] rounded-full bg-transparent px-6 py-2 text-sm font-semibold text-ink-muted transition-colors hover:text-green sm:text-base"
+					class="min-h-[44px] rounded-full px-6 py-2 text-sm font-semibold transition-colors aria-selected:bg-green aria-selected:text-cream aria-[selected=false]:bg-transparent aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:bg-lime/45 aria-[selected=false]:hover:text-green sm:text-base"
 				>
 					Congelados
 				</button>
@@ -95,11 +96,6 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 			const priceFormatted = formatBRL(price)
 			const typeLabel = labels[activeType] || 'Fritos na hora'
 
-			const typeLabelEl = card.querySelector('[data-card-type-label]')
-			if (typeLabelEl) {
-				typeLabelEl.innerHTML = `${typeLabel} · <span data-card-qty-label>${qty}</span> un.`
-			}
-
 			const priceEl = card.querySelector('[data-card-price]')
 			if (priceEl) {
 				priceEl.textContent = priceFormatted
@@ -116,14 +112,7 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 
 			card.querySelectorAll('[data-qty-btn]').forEach((btn) => {
 				const btnQty = Number(btn.getAttribute('data-qty'))
-				const isSelected = btnQty === qty
-				btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false')
-				btn.classList.toggle('border-green', isSelected)
-				btn.classList.toggle('bg-green', isSelected)
-				btn.classList.toggle('text-cream', isSelected)
-				btn.classList.toggle('border-green/20', !isSelected)
-				btn.classList.toggle('bg-cream/60', !isSelected)
-				btn.classList.toggle('text-ink', !isSelected)
+				btn.setAttribute('aria-pressed', btnQty === qty ? 'true' : 'false')
 			})
 		}
 
@@ -133,10 +122,6 @@ const serializedLabels = JSON.stringify(PREPARATION_LABELS)
 				const isSelected = tab.getAttribute('data-prep-tab') === nextType
 				tab.setAttribute('aria-selected', isSelected ? 'true' : 'false')
 				tab.setAttribute('tabindex', isSelected ? '0' : '-1')
-				tab.classList.toggle('bg-green', isSelected)
-				tab.classList.toggle('text-cream', isSelected)
-				tab.classList.toggle('bg-transparent', !isSelected)
-				tab.classList.toggle('text-ink-muted', !isSelected)
 			})
 
 			if (summaryEl && prices[nextType]) {

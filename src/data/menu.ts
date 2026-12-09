@@ -47,7 +47,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'coxinha',
 		name: 'Coxinha',
-		description: 'Massa leve e dourada com recheio bem temperado de frango desfiado.',
+		description: 'Massa leve com frango desfiado bem temperado.',
 		badge: 'Mais pedido',
 		image: coxinhaImg,
 		imageAlt: 'Coxinhas caseiras douradas em prato claro com uma partida ao meio',
@@ -56,7 +56,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'quibe',
 		name: 'Quibe',
-		description: 'Casquinha crocante por fora, macio por dentro e tempero caseiro na medida.',
+		description: 'Casquinha crocante e tempero caseiro na medida.',
 		image: quibeImg,
 		imageAlt: 'Quibes fritos caseiros servidos com folhas de hortelã e limão',
 		isIllustrative: true
@@ -64,7 +64,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'bolinha-de-queijo',
 		name: 'Bolinha de Queijo',
-		description: 'Massa sequinha e recheio de queijo derretido que agrada em qualquer mesa.',
+		description: 'Massa sequinha com recheio de queijo derretido.',
 		badge: 'Sucesso nas festas',
 		image: bolinhaQueijoImg,
 		imageAlt: 'Bolinhas de queijo douradas em prato claro com uma aberta mostrando o queijo',
@@ -73,7 +73,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'mini-pizza',
 		name: 'Mini Pizza',
-		description: 'Massa macia assada com molho caseiro, queijo e aquele cheirinho de festa.',
+		description: 'Molho caseiro, queijo derretido e orégano.',
 		image: miniPizzaImg,
 		imageAlt: 'Mini pizzas caseiras assadas com queijo derretido e orégano',
 		isIllustrative: true
@@ -81,7 +81,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'croquete-de-calabresa',
 		name: 'Croquete de Calabresa',
-		description: 'Sabor marcante de calabresa em massa cremosa e empanado bem crocante.',
+		description: 'Calabresa cremosa com empanado bem crocante.',
 		image: croqueteCalabresaImg,
 		imageAlt: 'Croquetes de calabresa empanados e dourados em travessa clara',
 		isIllustrative: true
@@ -89,7 +89,7 @@ export const FLAVORS: readonly FlavorItem[] = [
 	{
 		id: 'enroladinho-de-salsicha',
 		name: 'Enroladinho de Salsicha',
-		description: 'Clássico de aniversário, bem enroladinho e dourado na medida certa.',
+		description: 'Clássico de festa dourado na medida certa.',
 		image: enroladinhoSalsichaImg,
 		imageAlt: 'Enroladinhos de salsicha caseiros dourados em prato claro',
 		isIllustrative: true
