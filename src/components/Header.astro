@@ -1,0 +1,142 @@
+---
+import { Icon } from 'astro-icon/components'
+import BrandLogo from './BrandLogo.astro'
+import { DEFAULT_WHATSAPP_URL, NAV_LINKS, SITE } from '../data/site'
+---
+
+<header id="topo" class="sticky top-0 z-40 border-b border-green/10 bg-cream">
+	<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+		<a
+			href="#topo"
+			class="inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2 text-green transition-opacity hover:opacity-90"
+		>
+			<BrandLogo size="header" />
+			<span class="font-display text-base font-bold tracking-tight text-green sm:text-lg">
+				{SITE.name}
+			</span>
+		</a>
+
+		<nav aria-label="Navegação principal" class="hidden items-center gap-1 lg:flex">
+			{
+				NAV_LINKS.map((item) => (
+					<a
+						href={item.href}
+						class="inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-medium text-ink transition-colors hover:bg-lime/55 hover:text-green"
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href={DEFAULT_WHATSAPP_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hidden min-h-[44px] items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-whatsapp-ink shadow-sm transition-transform hover:brightness-95 active:scale-[0.98] sm:inline-flex"
+			>
+				<Icon name="whatsapp" size={18} aria-hidden="true" />
+				<span>Pedir no WhatsApp</span>
+			</a>
+
+			<button
+				type="button"
+				id="mobile-menu-toggle"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				aria-label="Abrir menu de navegação"
+				class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-green/20 bg-paper text-green transition-colors hover:bg-lime/40 lg:hidden"
+			>
+				<svg
+					id="mobile-menu-icon-open"
+					xmlns="http://www.w3.org/2000/svg"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<line x1="4" x2="20" y1="6" y2="6"></line>
+					<line x1="4" x2="20" y1="12" y2="12"></line>
+					<line x1="4" x2="20" y1="18" y2="18"></line>
+				</svg>
+				<svg
+					id="mobile-menu-icon-close"
+					class="hidden"
+					xmlns="http://www.w3.org/2000/svg"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M18 6 6 18"></path>
+					<path d="m6 6 12 12"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="mobile-menu" hidden class="border-t border-green/10 bg-cream px-4 pb-4 pt-2 lg:hidden">
+		<nav aria-label="Navegação mobile" class="flex flex-col gap-1">
+			{
+				NAV_LINKS.map((item) => (
+					<a
+						href={item.href}
+						data-mobile-nav-link
+						class="inline-flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium text-ink transition-colors hover:bg-lime/55 hover:text-green"
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>
+
+<script is:inline>
+	;(() => {
+		const toggle = document.getElementById('mobile-menu-toggle')
+		const menu = document.getElementById('mobile-menu')
+		const iconOpen = document.getElementById('mobile-menu-icon-open')
+		const iconClose = document.getElementById('mobile-menu-icon-close')
+
+		if (!toggle || !menu || !iconOpen || !iconClose) return
+
+		const setOpen = (isOpen) => {
+			toggle.setAttribute('aria-expanded', String(isOpen))
+			toggle.setAttribute(
+				'aria-label',
+				isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'
+			)
+			menu.hidden = !isOpen
+			iconOpen.classList.toggle('hidden', isOpen)
+			iconClose.classList.toggle('hidden', !isOpen)
+		}
+
+		toggle.addEventListener('click', () => {
+			const isOpen = toggle.getAttribute('aria-expanded') === 'true'
+			setOpen(!isOpen)
+		})
+
+		menu.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+			link.addEventListener('click', () => setOpen(false))
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				setOpen(false)
+				toggle.focus()
+			}
+		})
+	})()
+</script>
