@@ -1,0 +1,185 @@
+---
+import FlavorCard from './FlavorCard.astro'
+import { FLAVORS, PREPARATION_LABELS, PRICES, formatBRL } from '../data/menu'
+
+const serializedPrices = JSON.stringify(PRICES)
+const serializedLabels = JSON.stringify(PREPARATION_LABELS)
+---
+
+<section id="cardapio" class="bg-cream py-14 sm:py-20">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 class="font-display text-3xl font-bold text-green sm:text-4xl">Nosso cardápio</h2>
+			<p class="mt-3 text-base text-ink-muted sm:text-lg">
+				Escolha se quer os salgadinhos já fritos ou congelados para fazer em casa. Selecione a
+				quantidade e chame direto no WhatsApp.
+			</p>
+		</div>
+
+		<div class="mt-8 flex flex-col items-center gap-3">
+			<div
+				role="tablist"
+				aria-label="Tipo de preparo dos salgadinhos"
+				class="inline-flex rounded-full border border-green/15 bg-paper p-1.5 shadow-sm"
+			>
+				<button
+					type="button"
+					role="tab"
+					id="tab-frito"
+					aria-selected="true"
+					data-prep-tab="frito"
+					class="min-h-[44px] rounded-full bg-green px-6 py-2 text-sm font-semibold text-cream transition-colors sm:text-base"
+				>
+					Fritos
+				</button>
+				<button
+					type="button"
+					role="tab"
+					id="tab-congelado"
+					aria-selected="false"
+					tabindex="-1"
+					data-prep-tab="congelado"
+					class="min-h-[44px] rounded-full bg-transparent px-6 py-2 text-sm font-semibold text-ink-muted transition-colors hover:text-green sm:text-base"
+				>
+					Congelados
+				</button>
+			</div>
+
+			<p
+				id="menu-price-summary"
+				aria-live="polite"
+				class="text-center text-sm font-medium text-ink-muted"
+			>
+				Fritos na hora: 25 un. por {formatBRL(PRICES.frito[25])} · 50 un. por{' '}
+				{formatBRL(PRICES.frito[50])} · 100 un. por {formatBRL(PRICES.frito[100])}
+			</p>
+		</div>
+
+		<div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				FLAVORS.map((flavor) => (
+					<FlavorCard flavor={flavor} defaultType="frito" defaultQuantity={50} />
+				))
+			}
+		</div>
+
+		<p class="mt-8 text-center text-xs text-ink-muted">
+			[CONFIRMAR: Mini Pastel, Bolinho de Aipim e Mini Churros entram?]
+		</p>
+	</div>
+</section>
+
+<script is:inline define:vars={{ serializedPrices, serializedLabels }}>
+	;(() => {
+		const prices = JSON.parse(serializedPrices)
+		const labels = JSON.parse(serializedLabels)
+		const tabs = Array.from(document.querySelectorAll('[data-prep-tab]'))
+		const cards = Array.from(document.querySelectorAll('[data-flavor-card]'))
+		const summaryEl = document.getElementById('menu-price-summary')
+
+		if (!tabs.length || !cards.length) return
+
+		let activeType = 'frito'
+
+		const formatBRL = (value) => `R$ ${Number(value).toFixed(2).replace('.', ',')}`
+
+		const buildOrderUrl = (flavor, typeLabel, qty, priceFormatted) => {
+			const msg = `Oi, Drica! Quero pedir ${qty} unidades de ${flavor} (${typeLabel}) - ${priceFormatted}.`
+			return `https://wa.me/5521965929920?text=${encodeURIComponent(msg)}`
+		}
+
+		const updateCard = (card) => {
+			const flavor = card.getAttribute('data-flavor-name') || 'Salgadinho'
+			const qty = Number(card.getAttribute('data-selected-qty') || '50')
+			const price = prices[activeType]?.[qty] ?? 0
+			const priceFormatted = formatBRL(price)
+			const typeLabel = labels[activeType] || 'Fritos na hora'
+
+			const typeLabelEl = card.querySelector('[data-card-type-label]')
+			if (typeLabelEl) {
+				typeLabelEl.innerHTML = `${typeLabel} · <span data-card-qty-label>${qty}</span> un.`
+			}
+
+			const priceEl = card.querySelector('[data-card-price]')
+			if (priceEl) {
+				priceEl.textContent = priceFormatted
+			}
+
+			const orderLink = card.querySelector('[data-order-link]')
+			if (orderLink) {
+				orderLink.setAttribute('href', buildOrderUrl(flavor, typeLabel, qty, priceFormatted))
+				orderLink.setAttribute(
+					'aria-label',
+					`Pedir ${qty} unidades de ${flavor} (${typeLabel}) no WhatsApp`
+				)
+			}
+
+			card.querySelectorAll('[data-qty-btn]').forEach((btn) => {
+				const btnQty = Number(btn.getAttribute('data-qty'))
+				const isSelected = btnQty === qty
+				btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false')
+				btn.classList.toggle('border-green', isSelected)
+				btn.classList.toggle('bg-green', isSelected)
+				btn.classList.toggle('text-cream', isSelected)
+				btn.classList.toggle('border-green/20', !isSelected)
+				btn.classList.toggle('bg-cream/60', !isSelected)
+				btn.classList.toggle('text-ink', !isSelected)
+			})
+		}
+
+		const setActiveType = (nextType) => {
+			activeType = nextType
+			tabs.forEach((tab) => {
+				const isSelected = tab.getAttribute('data-prep-tab') === nextType
+				tab.setAttribute('aria-selected', isSelected ? 'true' : 'false')
+				tab.setAttribute('tabindex', isSelected ? '0' : '-1')
+				tab.classList.toggle('bg-green', isSelected)
+				tab.classList.toggle('text-cream', isSelected)
+				tab.classList.toggle('bg-transparent', !isSelected)
+				tab.classList.toggle('text-ink-muted', !isSelected)
+			})
+
+			if (summaryEl && prices[nextType]) {
+				const p = prices[nextType]
+				summaryEl.textContent = `${labels[nextType]}: 25 un. por ${formatBRL(p[25])} · 50 un. por ${formatBRL(p[50])} · 100 un. por ${formatBRL(p[100])}`
+			}
+
+			cards.forEach(updateCard)
+		}
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener('click', () => {
+				const type = tab.getAttribute('data-prep-tab')
+				if (type) setActiveType(type)
+			})
+
+			tab.addEventListener('keydown', (event) => {
+				let nextIndex = null
+				if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length
+				if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length
+				if (event.key === 'Home') nextIndex = 0
+				if (event.key === 'End') nextIndex = tabs.length - 1
+
+				if (nextIndex !== null) {
+					event.preventDefault()
+					const targetTab = tabs[nextIndex]
+					const type = targetTab.getAttribute('data-prep-tab')
+					if (type) setActiveType(type)
+					targetTab.focus()
+				}
+			})
+		})
+
+		cards.forEach((card) => {
+			card.querySelectorAll('[data-qty-btn]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const qty = btn.getAttribute('data-qty')
+					if (qty) {
+						card.setAttribute('data-selected-qty', qty)
+						updateCard(card)
+					}
+				})
+			})
+		})
+	})()
+</script>

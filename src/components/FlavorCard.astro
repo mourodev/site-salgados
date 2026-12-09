@@ -1,0 +1,130 @@
+---
+import { Picture } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
+import type { FlavorItem, PreparationType, QuantityOption } from '../data/menu'
+import { PREPARATION_LABELS, PRICES, QUANTITY_OPTIONS, formatBRL } from '../data/menu'
+import { buildOrderMessage, buildWhatsAppUrl } from '../data/site'
+
+interface Props {
+	flavor: FlavorItem
+	defaultType?: PreparationType
+	defaultQuantity?: QuantityOption
+}
+
+const { flavor, defaultType = 'frito', defaultQuantity = 50 } = Astro.props
+
+const initialPrice = PRICES[defaultType][defaultQuantity]
+const initialPriceText = formatBRL(initialPrice)
+const initialOrderUrl = buildWhatsAppUrl(
+	buildOrderMessage({
+		flavor: flavor.name,
+		typeLabel: PREPARATION_LABELS[defaultType],
+		quantity: defaultQuantity,
+		priceFormatted: initialPriceText
+	})
+)
+---
+
+<article
+	data-flavor-card
+	data-flavor-name={flavor.name}
+	data-selected-qty={defaultQuantity}
+	class="flex flex-col overflow-hidden rounded-[22px] border border-green/10 bg-paper shadow-card transition-shadow duration-200 hover:shadow-card-hover"
+>
+	<div class="relative aspect-[4/3] w-full overflow-hidden bg-cream">
+		<Picture
+			src={flavor.image}
+			alt={flavor.imageAlt}
+			formats={['avif', 'webp']}
+			widths={[360, 600]}
+			sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+			loading="lazy"
+			decoding="async"
+			class="h-full w-full object-contain p-4"
+		/>
+
+		{
+			flavor.badge && (
+				<span class="absolute left-3.5 top-3.5 rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink shadow-sm">
+					{flavor.badge}
+				</span>
+			)
+		}
+
+		{
+			flavor.photoPending && (
+				<span class="absolute bottom-2.5 right-3 rounded-full bg-paper/90 px-2.5 py-0.5 text-[11px] font-medium text-ink-muted ring-1 ring-green/10">
+					Foto ilustrativa
+				</span>
+			)
+		}
+	</div>
+
+	<div class="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+		<div class="space-y-1.5">
+			<h3 class="font-display text-xl font-bold text-green sm:text-2xl">{flavor.name}</h3>
+			<p class="text-sm leading-relaxed text-ink-muted">{flavor.description}</p>
+		</div>
+
+		<div class="space-y-4">
+			<div>
+				<p class="mb-2 text-xs font-semibold tracking-wide text-ink-muted">Escolha a quantidade</p>
+				<div
+					class="grid grid-cols-3 gap-2"
+					role="group"
+					aria-label={`Quantidade de ${flavor.name}`}
+				>
+					{
+						QUANTITY_OPTIONS.map((qty) => {
+							const isSelected = qty === defaultQuantity
+							return (
+								<button
+									type="button"
+									data-qty-btn
+									data-qty={qty}
+									aria-pressed={isSelected ? 'true' : 'false'}
+									class:list={[
+										'relative flex min-h-[44px] flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-sm font-semibold transition-colors aria-[pressed=false]:hover:border-green aria-[pressed=false]:hover:bg-lime/40',
+										isSelected
+											? 'border-green bg-green text-cream'
+											: 'border-green/20 bg-cream/60 text-ink'
+									]}
+								>
+									<span>{qty} un.</span>
+									{qty === 100 && (
+										<span class="mt-0.5 rounded-full bg-gold px-1.5 py-0.5 text-[10px] font-bold leading-none text-ink">
+											Melhor para festas
+										</span>
+									)}
+								</button>
+							)
+						})
+					}
+				</div>
+			</div>
+
+			<div class="flex items-center justify-between gap-3 border-t border-green/10 pt-4">
+				<div>
+					<p data-card-type-label class="text-xs font-medium text-ink-muted">
+						{PREPARATION_LABELS[defaultType]} · <span data-card-qty-label>{defaultQuantity}</span> un.
+					</p>
+					<p data-card-price class="font-display text-2xl font-bold text-green">
+						{initialPriceText}
+					</p>
+				</div>
+
+				<a
+					href={initialOrderUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					data-order-link
+					aria-label={`Pedir ${defaultQuantity} unidades de ${flavor.name} (${PREPARATION_LABELS[defaultType]}) no WhatsApp`}
+					class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-whatsapp-ink shadow-sm transition-transform hover:brightness-95 active:scale-[0.98]"
+				>
+					<Icon name="whatsapp" size={18} aria-hidden="true" />
+					<span>Pedir este</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</article>
