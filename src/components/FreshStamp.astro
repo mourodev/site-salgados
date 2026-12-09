@@ -1,0 +1,65 @@
+---
+interface Props {
+	variant?: 'hero' | 'footer'
+	class?: string
+}
+
+const { variant = 'hero', class: className = '' } = Astro.props
+const pathId = `stamp-ring-${variant}`
+const isFooter = variant === 'footer'
+---
+
+<div
+	aria-hidden="true"
+	class:list={[
+		'pointer-events-none inline-flex select-none items-center justify-center rounded-full',
+		isFooter
+			? 'h-20 w-20 -rotate-3 border border-cream/25 bg-green/40 text-cream/90'
+			: 'h-24 w-24 -rotate-6 border-2 border-green/25 bg-cream text-green shadow-md sm:h-28 sm:w-28',
+		className
+	]}
+>
+	<svg viewBox="0 0 120 120" class="h-full w-full p-1">
+		<defs>
+			<path id={pathId} d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path>
+		</defs>
+		<circle
+			cx="60"
+			cy="60"
+			r="54"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.5"
+			stroke-opacity="0.35"></circle>
+		<circle
+			cx="60"
+			cy="60"
+			r="33"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1"
+			stroke-dasharray="2 3"
+			stroke-opacity="0.45"></circle>
+		<text
+			fill="currentColor"
+			font-size="9.2"
+			font-weight="700"
+			letter-spacing="1.6"
+			class="font-sans uppercase"
+		>
+			<textPath href={`#${pathId}`} startOffset="2%"> FRITOS NA HORA · SANTA CRUZ · RJ · </textPath>
+		</text>
+		<text x="60" y="56" text-anchor="middle" fill="#F2B705" font-size="13"> ★ </text>
+		<text
+			x="60"
+			y="71"
+			text-anchor="middle"
+			fill="currentColor"
+			font-size="10.5"
+			font-weight="700"
+			class="font-display"
+		>
+			DA DRICA
+		</text>
+	</svg>
+</div>
