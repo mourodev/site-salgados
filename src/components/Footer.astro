@@ -1,0 +1,82 @@
+---
+import BrandLogo from './BrandLogo.astro'
+import { NAV_LINKS, SITE } from '../data/site'
+
+const currentYear = new Date().getFullYear()
+---
+
+<footer class="border-t border-cream/10 bg-green-deep pb-24 pt-12 text-cream md:pb-12">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+			<div class="space-y-4 md:col-span-5">
+				<div class="flex items-center gap-4">
+					<BrandLogo size="footer" />
+					<div>
+						<p class="font-display text-xl font-bold text-cream">{SITE.name}</p>
+						<p class="text-sm text-cream/80">{SITE.tagline}</p>
+					</div>
+				</div>
+				<p class="max-w-sm text-sm leading-relaxed text-cream/85">
+					Salgadinhos caseiros fritos na hora ou congelados, preparados com carinho para festas e
+					momentos em família.
+				</p>
+			</div>
+
+			<div class="md:col-span-3">
+				<h3 class="font-display text-base font-bold text-cream">Navegação</h3>
+				<ul class="mt-3 space-y-1 text-sm">
+					{
+						NAV_LINKS.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="focus-light inline-flex min-h-[44px] items-center text-cream/85 transition-colors hover:text-gold"
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="space-y-3 text-sm text-cream/85 md:col-span-4">
+				<h3 class="font-display text-base font-bold text-cream">Contato</h3>
+				<ul class="space-y-2.5">
+					<li>{SITE.address}</li>
+					<li>
+						<a
+							href={`tel:${SITE.phoneRaw}`}
+							class="focus-light inline-flex min-h-[44px] items-center hover:text-gold"
+						>
+							{SITE.phoneDisplay}
+						</a>
+					</li>
+					<li>
+						<a
+							href={`mailto:${SITE.email}`}
+							class="focus-light inline-flex min-h-[44px] items-center hover:text-gold"
+						>
+							{SITE.email}
+						</a>
+					</li>
+					<li>
+						<a
+							href={SITE.instagramUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="focus-light inline-flex min-h-[44px] items-center hover:text-gold"
+						>
+							Instagram: {SITE.instagramHandle}
+						</a>
+					</li>
+					<li>PIX: {SITE.confirmations.pix}</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="mt-10 border-t border-cream/15 pt-6 text-center text-xs text-cream/75">
+			<p>© {currentYear} {SITE.name}. Todos os direitos reservados.</p>
+		</div>
+	</div>
+</footer>

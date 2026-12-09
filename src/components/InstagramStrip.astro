@@ -1,0 +1,83 @@
+---
+import { Picture } from 'astro:assets'
+import bolinhaImg from '../assets/bolinha.png'
+import heroImg from '../assets/hero.png'
+import { SITE } from '../data/site'
+
+const gallery = [
+	{
+		src: heroImg,
+		alt: 'Bandeja mista com coxinhas, quibes e bolinhas de queijo',
+		pending: false
+	},
+	{
+		src: bolinhaImg,
+		alt: 'Prato com bolinhas de queijo douradas',
+		pending: false
+	},
+	{
+		src: heroImg,
+		alt: 'Salgadinhos caseiros prontos para festa',
+		pending: true
+	},
+	{
+		src: bolinhaImg,
+		alt: 'Bolinhas de queijo fritas na hora',
+		pending: true
+	}
+] as const
+---
+
+<section class="bg-cream py-14 sm:py-16">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+			<div>
+				<h2 class="font-display text-2xl font-bold text-green sm:text-3xl">
+					Acompanhe no Instagram
+				</h2>
+				<p class="mt-1.5 text-sm text-ink-muted sm:text-base">
+					Fornadas do dia, encomendas de festa e novidades em {SITE.instagramHandle}.
+				</p>
+			</div>
+
+			<a
+				href={SITE.instagramUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex min-h-[44px] items-center rounded-full bg-lime px-5 py-2 text-sm font-semibold text-green transition-colors hover:bg-green hover:text-cream"
+			>
+				Seguir {SITE.instagramHandle}
+			</a>
+		</div>
+
+		<div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+			{
+				gallery.map((photo) => (
+					<a
+						href={SITE.instagramUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Ver publicações no Instagram (${photo.alt})`}
+						class="group relative aspect-square overflow-hidden rounded-[20px] border border-green/10 bg-paper p-3 shadow-sm transition-shadow hover:shadow-card"
+					>
+						<Picture
+							src={photo.src}
+							alt={photo.alt}
+							formats={['avif', 'webp']}
+							widths={[280, 480]}
+							sizes="(max-width: 768px) 45vw, 23vw"
+							loading="lazy"
+							decoding="async"
+							class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+						/>
+						{photo.pending && <span class="sr-only">[CONFIRMAR: foto do feed do Instagram]</span>}
+					</a>
+				))
+			}
+		</div>
+
+		<p class="mt-4 text-xs text-ink-muted">
+			[CONFIRMAR: fotos reais do feed do Instagram para substituir repetições da grade]
+		</p>
+	</div>
+</section>

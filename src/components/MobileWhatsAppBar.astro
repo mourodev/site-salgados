@@ -1,0 +1,19 @@
+---
+import { Icon } from 'astro-icon/components'
+import { DEFAULT_WHATSAPP_URL } from '../data/site'
+---
+
+<div
+	class="fixed inset-x-0 bottom-0 z-40 border-t border-green/15 bg-cream/95 px-4 pt-2.5 shadow-[0_-8px_24px_-12px_rgba(35,40,31,0.2)] md:hidden"
+	style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));"
+>
+	<a
+		href={DEFAULT_WHATSAPP_URL}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-5 py-3 text-base font-bold text-whatsapp-ink shadow-sm active:scale-[0.98]"
+	>
+		<Icon name="whatsapp" size={20} aria-hidden="true" />
+		<span>Pedir no WhatsApp</span>
+	</a>
+</div>

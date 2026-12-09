@@ -79,9 +79,11 @@ const structuredData = {
 			href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&display=swap"
 		/>
 
-		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
-	<body class="bg-cream font-sans leading-relaxed text-ink antialiased selection:bg-lime selection:text-ink">
+	<body
+		class="bg-cream font-sans leading-relaxed text-ink antialiased selection:bg-lime selection:text-ink"
+	>
 		<a
 			href="#conteudo-principal"
 			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-green focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lg"
