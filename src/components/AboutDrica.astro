@@ -1,41 +1,120 @@
 ---
 import { Icon } from 'astro-icon/components'
 import { DEFAULT_WHATSAPP_URL, SITE } from '../data/site'
+
+const facts = [
+	{ label: 'Onde', value: SITE.address },
+	{ label: 'Como', value: 'Por encomenda, em lotes pequenos, direto com a Drica' },
+	{ label: 'Cardápio', value: '7 sabores de salgadinhos, mini pastel e mini churros' },
+	{ label: 'Preparo', value: 'Fritos na hora ou congelados para fritar em casa' }
+] as const
 ---
 
-{/* Variação A: Bilhete de Cozinha (tipografia assimétrica sem foto) */}
-<section id="sobre" class="border-t border-green/10 bg-cream py-14 sm:py-20">
-	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
-		<div class="space-y-3 lg:col-span-5">
-			<p class="font-hand text-3xl text-leaf">Feito com carinho</p>
-			<h2 class="font-display text-3xl font-bold leading-tight text-green sm:text-4xl">
-				Da nossa cozinha para a sua mesa
+<section id="sobre" class="about section about-section">
+	<div class="wrap about-grid">
+		<div>
+			<p class="kicker">Feito com carinho para você</p>
+			<h2 class="display">
+				Da cozinha da Drica para a sua <span class="script script-gold">mesa</span>
 			</h2>
-			<p class="pt-1 text-sm text-ink-muted">{SITE.address}</p>
-		</div>
-
-		<div class="space-y-4 lg:col-span-7">
-			{/* Espaço para adicionar história pessoal ou ano de início da Drica, se quiser */}
-			<p class="text-base leading-relaxed text-ink sm:text-lg">
+			<p class="about-text">
 				Os salgadinhos são feitos em casa, aqui no Conjunto Guandu Velho, por encomenda e em lotes
-				pequenos.
+				pequenos. Coxinha, quibe, bolinha de queijo, queijo com alho, bolinho de aipim, e agora
+				também mini pastel e mini churros.
 			</p>
-			<p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+			<p class="about-text">
 				Você escolhe se quer pegar fritos na hora, quentinhos para servir, ou congelados para fritar
-				em casa quando preferir. O atendimento é direto comigo pelo WhatsApp.
+				em casa quando preferir. O atendimento é direto com a Drica pelo WhatsApp, do pedido à
+				entrega.
 			</p>
-
-			<div class="pt-2">
-				<a
-					href={DEFAULT_WHATSAPP_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-green/25 bg-paper px-5 py-2.5 text-sm font-semibold text-green transition-colors duration-150 hover:bg-green hover:text-cream active:scale-[0.97]"
-				>
-					<Icon name="whatsapp" size={18} aria-hidden="true" />
-					<span>Falar com a Drica no WhatsApp</span>
-				</a>
-			</div>
+			<a
+				href={DEFAULT_WHATSAPP_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-ghost about-cta"
+			>
+				<Icon name="whatsapp" size={19} aria-hidden="true" />
+				<span>Falar com a Drica no WhatsApp</span>
+			</a>
 		</div>
+
+		<dl class="about-facts">
+			{
+				facts.map((fact) => (
+					<div>
+						<dt>{fact.label}</dt>
+						<dd>{fact.value}</dd>
+					</div>
+				))
+			}
+		</dl>
 	</div>
 </section>
+
+<style>
+	.about-section {
+		padding-bottom: clamp(28px, 4vw, 44px);
+	}
+
+	.about {
+		background: var(--green);
+		color: var(--cream);
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: clamp(32px, 5vw, 64px);
+		align-items: start;
+	}
+
+	.about h2 {
+		margin-top: 10px;
+	}
+
+	.about-text {
+		margin-top: 18px;
+		max-width: 36rem;
+		font-size: 1.08rem;
+		line-height: 1.6;
+		color: var(--on-green-soft);
+	}
+
+	.about-cta {
+		margin-top: 28px;
+	}
+
+	.about-facts {
+		margin: 0;
+	}
+
+	.about-facts div {
+		padding-block: 18px;
+		border-top: 1px solid var(--line);
+	}
+
+	.about-facts div:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.about-facts dt {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--gold);
+	}
+
+	.about-facts dd {
+		margin-top: 6px;
+		font-size: 1.08rem;
+		font-weight: 700;
+		line-height: 1.45;
+	}
+
+	@media (max-width: 820px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

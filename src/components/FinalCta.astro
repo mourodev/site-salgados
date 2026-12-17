@@ -1,60 +1,156 @@
 ---
+import { Picture } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
+import sortidoImg from '../assets/flavors/sortido.jpg'
 import { DEFAULT_WHATSAPP_URL, SITE } from '../data/site'
 ---
 
-<section id="contato" class="bg-green py-14 text-cream sm:py-20">
-	<div
-		class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center"
-	>
-		<div class="max-w-xl space-y-4">
-			<span
-				class="inline-flex items-center rounded-full bg-gold px-3.5 py-1 text-xs font-bold tracking-wide text-ink"
-			>
-				Encomendas abertas
-			</span>
-			<h2 class="font-display text-3xl font-bold leading-tight text-cream sm:text-4xl">
-				Quer encomendar para a sua casa ou festa?
-			</h2>
-			<p class="text-base leading-relaxed text-cream/90 sm:text-lg">
-				Chame no WhatsApp para reservar a data, escolher os sabores e combinar retirada ou entrega
-				em Santa Cruz.
-			</p>
-			<div class="space-y-1.5 pt-1 text-sm text-cream/85">
-				<p>
-					<strong class="font-semibold text-cream">Endereço:</strong>
-					{SITE.address}
+<section id="contato" class="final-cta section">
+	<div class="wrap">
+		<div class="final-grid">
+			<div class="final-copy">
+				<p class="kicker final-kicker">Encomendas abertas</p>
+				<h2 class="display final-title">
+					Bateu a vontade?<br />
+					<span class="script script-green">Pede de novo.</span>
+				</h2>
+				<p class="final-text">
+					Chame no WhatsApp para reservar a data, escolher os sabores e combinar retirada ou entrega
+					em Santa Cruz.
 				</p>
-				<p>
-					<strong class="font-semibold text-cream">Telefone:</strong>{' '}
+				<div class="final-actions">
 					<a
-						href={`tel:${SITE.phoneRaw}`}
-						class="focus-light underline decoration-cream/50 underline-offset-4 hover:text-gold"
+						href={DEFAULT_WHATSAPP_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn btn-dark"
 					>
-						{SITE.phoneDisplay}
+						<Icon name="whatsapp" size={21} aria-hidden="true" />
+						<span>Pedir no WhatsApp</span>
 					</a>
-				</p>
-				<p>
-					<strong class="font-semibold text-cream">Horários:</strong>
-					{SITE.serviceInfo.hours}
-				</p>
-				<p>
-					<strong class="font-semibold text-cream">Pagamento e entrega:</strong>{' '}
-					{SITE.serviceInfo.paymentAndDelivery}
-				</p>
+					<a href="#monte-seu-cento" class="btn btn-ghost-dark">Monte seu cento</a>
+				</div>
+			</div>
+			<div class="final-photo">
+				<Picture
+					src={sortidoImg}
+					alt="Travessa sortida de salgadinhos de festa prontos para servir"
+					formats={['avif', 'webp']}
+					widths={[560, 1120]}
+					sizes="(max-width: 820px) 100vw, 42vw"
+					loading="lazy"
+					decoding="async"
+					class="final-photo-img"
+				/>
 			</div>
 		</div>
 
-		<div class="w-full shrink-0 lg:w-auto">
-			<a
-				href={DEFAULT_WHATSAPP_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="focus-light inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-whatsapp px-7 py-3.5 text-base font-bold text-whatsapp-ink shadow-lg transition-transform duration-150 hover:brightness-95 active:scale-[0.97] lg:w-auto"
-			>
-				<Icon name="whatsapp" size={22} aria-hidden="true" />
-				<span>Pedir no WhatsApp</span>
-			</a>
-		</div>
+		<dl class="final-facts">
+			<div>
+				<dt>Endereço</dt>
+				<dd>{SITE.address}</dd>
+			</div>
+			<div>
+				<dt>Telefone e WhatsApp</dt>
+				<dd><a href={`tel:${SITE.phoneRaw}`}>{SITE.phoneDisplay}</a></dd>
+			</div>
+			<div>
+				<dt>Pagamento</dt>
+				<dd>{SITE.serviceInfo.paymentMethods}. {SITE.serviceInfo.paymentAndDelivery}.</dd>
+			</div>
+		</dl>
 	</div>
 </section>
+
+<style>
+	.final-cta {
+		background: var(--gold);
+		color: var(--green-dark);
+	}
+
+	.final-grid {
+		display: grid;
+		grid-template-columns: 1.08fr 0.92fr;
+		gap: clamp(32px, 5vw, 64px);
+		align-items: center;
+	}
+
+	.final-photo {
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		border-radius: 999px 999px 24px 24px;
+		box-shadow: inset 0 0 0 2px rgba(13, 43, 22, 0.25);
+	}
+
+	.final-photo-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.final-kicker {
+		color: var(--green-dark);
+	}
+
+	.final-title {
+		margin-top: 12px;
+		font-size: clamp(2.4rem, 6.5vw, 5rem);
+		line-height: 0.98;
+	}
+
+	.final-text {
+		margin-top: 20px;
+		max-width: 36rem;
+		font-size: 1.12rem;
+		line-height: 1.55;
+		color: #2c3a1e;
+	}
+
+	.final-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 30px;
+	}
+
+	.final-facts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(24px, 4vw, 48px);
+		margin-top: 44px;
+		padding-top: 32px;
+		border-top: 1px solid rgba(13, 43, 22, 0.25);
+	}
+
+	.final-facts dt {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.75rem;
+		font-weight: 800;
+	}
+
+	.final-facts dd {
+		margin-top: 8px;
+		font-weight: 700;
+		line-height: 1.45;
+	}
+
+	.final-facts a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+
+	@media (max-width: 820px) {
+		.final-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.final-facts {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

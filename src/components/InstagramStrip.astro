@@ -7,61 +7,34 @@ import insta4Img from '../assets/instagram/insta-4.jpg'
 import { SITE } from '../data/site'
 
 const gallery = [
-	{
-		src: insta1Img,
-		alt: 'Caixa de encomenda aberta com salgadinhos variados dourados'
-	},
-	{
-		src: insta2Img,
-		alt: 'Coxinhas e bolinhas de queijo recém-fritas e crocantes'
-	},
-	{
-		src: insta3Img,
-		alt: 'Mesa com mini pizzas, quibes e enroladinhos prontos para servir'
-	},
-	{
-		src: insta4Img,
-		alt: 'Travessa de salgadinhos caseiros prontos para encomenda'
-	}
+	{ src: insta1Img, alt: 'Caixa de encomenda aberta com salgadinhos variados dourados' },
+	{ src: insta2Img, alt: 'Coxinhas e bolinhas de queijo recém-fritas e crocantes' },
+	{ src: insta3Img, alt: 'Mesa com mini pizzas, quibes e enroladinhos prontos para servir' },
+	{ src: insta4Img, alt: 'Travessa de salgadinhos caseiros prontos para encomenda' }
 ] as const
 ---
 
-<section id="instagram" class="border-t border-green/10 bg-paper py-14 sm:py-16">
-	<div class="mx-auto max-w-6xl px-4 sm:px-6">
-		<div class="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
+<section id="instagram" class="insta">
+	<div class="wrap section insta-inner insta-section">
+		<div class="insta-head">
 			<div>
-				<h2 class="font-display text-2xl font-bold text-green sm:text-3xl">
-					No Instagram da Drica
-				</h2>
-				<p class="mt-1.5 text-sm text-ink-muted sm:text-base">
-					Veja as encomendas do dia e os comentários de quem já pediu no destaque "os Feedbacks" em{
-						' '
-					}
+				<h2 class="display">No Instagram da <span class="script script-gold">Drica</span></h2>
+				<p>
+					Veja as encomendas do dia e o que quem já pediu anda dizendo no destaque “os Feedbacks” em
 					{SITE.instagramHandle}.
 				</p>
 			</div>
-
-			<div class="flex flex-wrap items-center gap-3">
-				<a
-					href={SITE.instagramUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex min-h-[44px] items-center rounded-full border border-green/25 px-5 py-2 text-sm font-semibold text-green transition-colors duration-150 hover:bg-green hover:text-cream active:scale-[0.97]"
-				>
-					Ver destaque "os Feedbacks"
+			<div class="insta-actions">
+				<a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+					Ver destaque “os Feedbacks”
 				</a>
-				<a
-					href={SITE.instagramUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex min-h-[44px] items-center rounded-full bg-lime px-5 py-2 text-sm font-semibold text-green transition-colors duration-150 hover:bg-green hover:text-cream active:scale-[0.97]"
-				>
+				<a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
 					Seguir {SITE.instagramHandle}
 				</a>
 			</div>
 		</div>
 
-		<div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+		<div class="insta-grid">
 			{
 				gallery.map((photo) => (
 					<a
@@ -69,24 +42,88 @@ const gallery = [
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`Ver publicações no Instagram (${photo.alt})`}
-						class="group relative aspect-square overflow-hidden rounded-[20px] border border-green/10 bg-cream shadow-sm transition-shadow hover:shadow-card"
+						class="insta-photo"
 					>
 						<Picture
 							src={photo.src}
 							alt={photo.alt}
 							formats={['avif', 'webp']}
 							widths={[320, 640]}
-							sizes="(max-width: 768px) 45vw, 23vw"
+							sizes="(max-width: 820px) 45vw, 23vw"
 							loading="lazy"
 							decoding="async"
-							class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+							class="insta-photo-img"
 						/>
-						<span class="absolute bottom-2 right-2 rounded-full bg-paper/90 px-2 py-0.5 text-[10px] font-medium text-ink-muted shadow-sm ring-1 ring-green/10">
-							Foto ilustrativa
-						</span>
 					</a>
 				))
 			}
 		</div>
 	</div>
 </section>
+
+<style>
+	.insta {
+		background: var(--green);
+		color: var(--cream);
+	}
+
+	.insta-section {
+		padding-top: clamp(28px, 4vw, 44px);
+	}
+
+	.insta-inner {
+		border-top: 1px solid var(--line);
+	}
+
+	.insta-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.insta-head p {
+		margin-top: 12px;
+		max-width: 34rem;
+		color: var(--on-green-soft);
+		line-height: 1.55;
+	}
+
+	.insta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.insta-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 14px;
+		margin-top: 36px;
+	}
+
+	.insta-photo {
+		display: block;
+		aspect-ratio: 1;
+		overflow: hidden;
+		border-radius: 20px;
+	}
+
+	.insta-photo-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.3s ease;
+	}
+
+	.insta-photo:hover .insta-photo-img {
+		transform: scale(1.03);
+	}
+
+	@media (max-width: 820px) {
+		.insta-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

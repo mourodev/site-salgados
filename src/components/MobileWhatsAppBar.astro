@@ -3,17 +3,89 @@ import { Icon } from 'astro-icon/components'
 import { DEFAULT_WHATSAPP_URL } from '../data/site'
 ---
 
-<div
-	class="fixed inset-x-0 bottom-0 z-40 border-t border-green/15 bg-cream/95 px-4 pt-2.5 shadow-[0_-8px_24px_-12px_rgba(35,40,31,0.2)] md:hidden"
-	style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));"
->
+<div class="mobile-bar">
+	<div class="mobile-bar-info" aria-live="polite">
+		<p id="mobile-bar-label" class="mobile-bar-label">Encomende com a Drica</p>
+		<p id="mobile-bar-price" class="display mobile-bar-price">Cento frito R$ 50</p>
+	</div>
 	<a
+		id="mobile-bar-link"
 		href={DEFAULT_WHATSAPP_URL}
 		target="_blank"
 		rel="noopener noreferrer"
-		class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp px-5 py-3 text-base font-bold text-whatsapp-ink shadow-sm active:scale-[0.98]"
+		class="btn btn-gold mobile-bar-btn"
 	>
-		<Icon name="whatsapp" size={20} aria-hidden="true" />
-		<span>Pedir no WhatsApp</span>
+		<Icon name="whatsapp" size={19} aria-hidden="true" />
+		<span>Pedir</span>
 	</a>
 </div>
+
+<style>
+	.mobile-bar {
+		display: none;
+	}
+
+	@media (max-width: 820px) {
+		.mobile-bar {
+			position: fixed;
+			inset: auto 0 0 0;
+			z-index: 40;
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 12px 16px;
+			padding-bottom: max(12px, env(safe-area-inset-bottom));
+			background: rgba(8, 31, 16, 0.94);
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			border-top: 1px solid rgba(242, 183, 5, 0.5);
+			color: var(--cream);
+		}
+
+		.mobile-bar-info {
+			flex: 1;
+			min-width: 0;
+		}
+
+		.mobile-bar-label {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			font-size: 0.9rem;
+			font-weight: 600;
+			line-height: 1.25;
+		}
+
+		.mobile-bar-price {
+			font-size: 1.15rem;
+			line-height: 1.2;
+			color: var(--gold);
+		}
+
+		.mobile-bar-btn {
+			min-height: 52px;
+			padding: 12px 22px;
+			flex-shrink: 0;
+		}
+	}
+</style>
+
+<script>
+	import { ORDER_UPDATE_EVENT } from '../data/site'
+	import type { OrderUpdateDetail } from '../data/site'
+
+	const labelEl = document.getElementById('mobile-bar-label')
+	const priceEl = document.getElementById('mobile-bar-price')
+	const linkEl = document.getElementById('mobile-bar-link') as HTMLAnchorElement | null
+
+	window.addEventListener(ORDER_UPDATE_EVENT, (event) => {
+		const detail = (event as CustomEvent<OrderUpdateDetail>).detail
+		if (!detail) return
+		if (labelEl) labelEl.textContent = detail.label
+		if (priceEl) priceEl.textContent = detail.priceLabel
+		if (linkEl) {
+			linkEl.href = detail.url
+			linkEl.setAttribute('aria-label', `Pedir ${detail.label} (${detail.priceLabel}) no WhatsApp`)
+		}
+	})
+</script>

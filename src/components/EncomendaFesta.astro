@@ -1,0 +1,617 @@
+---
+import { Picture } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
+import heroImg from '../assets/hero-salgados.jpg'
+import { SALGADINHO_FLAVORS, SORTIDO_ITEM, getCategory } from '../data/menu'
+import { buildWhatsAppUrl } from '../data/site'
+
+const defaultMessage =
+	'Oi, Drica! Quero um orçamento de encomenda para festa: 200 unidades de salgadinhos sortidos (Fritos na hora). Pode me passar o valor e combinar a data?'
+
+const pillItems = [
+	{
+		value: 'salgadinhos sortidos',
+		label: 'Salgadinhos sortidos',
+		hasPrep: true,
+		image: SORTIDO_ITEM.image
+	},
+	...SALGADINHO_FLAVORS.map((flavor) => ({
+		value: `salgadinhos de ${flavor.name}`,
+		label: flavor.name,
+		hasPrep: true,
+		image: flavor.image
+	})),
+	{
+		value: 'mini pastéis sortidos',
+		label: 'Mini Pastel sortido',
+		hasPrep: true,
+		image: getCategory('mini-pastel').items[0].image
+	},
+	{
+		value: 'mini churros',
+		label: 'Mini Churros',
+		hasPrep: false,
+		image: getCategory('mini-churros').items[0].image
+	}
+]
+---
+
+<section id="encomenda-de-festa" class="festa">
+	<div class="festa-campaign">
+		<div class="wrap section">
+			<p class="kicker festa-kicker">Encomenda de festa · acima de 100 unidades</p>
+			<h2 class="display festa-title">
+				Festa grande?<br />
+				<span class="script script-green">A gente frita.</span>
+			</h2>
+			<div class="festa-numbers">
+				<div>
+					<p class="display">200</p>
+					<span>unidades</span>
+				</div>
+				<div>
+					<p class="display">300</p>
+					<span>unidades</span>
+				</div>
+				<div>
+					<p class="display">500</p>
+					<span>ou mais</span>
+				</div>
+			</div>
+			<p class="festa-text">
+				Aniversário, reunião, festa da firma: para quantidade grande, o valor é a combinar com a
+				Drica, conforme a quantidade, os sabores e a data. Monte a encomenda aqui embaixo e peça o
+				orçamento no WhatsApp.
+			</p>
+		</div>
+	</div>
+
+	<div class="festa-photo">
+		<Picture
+			src={heroImg}
+			alt="Travessa grande de salgadinhos fritos para festa"
+			formats={['avif', 'webp']}
+			widths={[820, 1640]}
+			sizes="100vw"
+			loading="lazy"
+			decoding="async"
+			class="festa-photo-img"
+		/>
+	</div>
+
+	<div class="festa-builder">
+		<div class="wrap section">
+			<h3 class="display builder-title">
+				Monta a <span class="script script-gold">encomenda</span>
+			</h3>
+
+			<div class="step">
+				<p class="step-head">
+					<span class="display step-number">1</span> O que vai na <span class="script script-gold"
+						>encomenda?</span
+					>
+				</p>
+				<div class="pill-row" role="group" aria-label="O que vai na encomenda">
+					{
+						pillItems.map((item, index) => (
+							<button
+								type="button"
+								aria-pressed={index === 0 ? 'true' : 'false'}
+								data-festa-item={item.value}
+								data-has-prep={String(item.hasPrep)}
+								class="flavor-pill"
+							>
+								<span class="pill-thumb">
+									<Picture
+										src={item.image}
+										alt=""
+										formats={['avif', 'webp']}
+										widths={[80, 160]}
+										sizes="40px"
+										loading="lazy"
+										decoding="async"
+										class="pill-thumb-img"
+									/>
+								</span>
+								{item.label}
+							</button>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="step" id="festa-prep-box">
+				<p class="step-head">
+					<span class="display step-number">2</span> Como você <span class="script script-gold"
+						>quer?</span
+					>
+				</p>
+				<div class="segmented" role="group" aria-label="Preparo da encomenda">
+					<button type="button" aria-pressed="true" data-festa-prep="frito">
+						Fritos na hora
+					</button>
+					<button type="button" aria-pressed="false" data-festa-prep="congelado">
+						Congelados para fritar em casa
+					</button>
+				</div>
+			</div>
+
+			<div class="step">
+				<p class="step-head">
+					<span class="display step-number">3</span> Quantas <span class="script script-gold"
+						>unidades?</span
+					>
+				</p>
+				<div class="qty-grid" role="group" aria-label="Quantidade da encomenda">
+					{
+						[200, 300, 500].map((quantity) => (
+							<button
+								type="button"
+								aria-pressed={quantity === 200 ? 'true' : 'false'}
+								data-festa-qty={quantity}
+								class="qty-card"
+							>
+								<span class="display qty-number">{quantity}</span>
+								<span class="qty-caption">unidades</span>
+							</button>
+						))
+					}
+					<button type="button" aria-pressed="false" data-festa-qty="outra" class="qty-card">
+						<span class="display qty-number">Outra</span>
+						<span class="qty-caption">quantidade</span>
+					</button>
+				</div>
+
+				<div id="festa-custom-box" hidden class="stepper-row">
+					<div class="stepper" role="group" aria-label="Quantidade personalizada, mínimo 101">
+						<button type="button" id="festa-step-down" aria-label="Diminuir quantidade">−</button>
+						<input
+							id="festa-custom-qty"
+							type="number"
+							inputmode="numeric"
+							min="101"
+							step="1"
+							value="150"
+							aria-label="Quantas unidades? Mínimo 101"
+						/>
+						<button type="button" id="festa-step-up" aria-label="Aumentar quantidade">+</button>
+					</div>
+					<p id="festa-custom-hint" class="stepper-hint">
+						Acima de 100 unidades o valor é a combinar com a Drica.
+					</p>
+				</div>
+			</div>
+
+			<div class="cream-card festa-summary">
+				<div aria-live="polite">
+					<p class="summary-label">Sua encomenda</p>
+					<p id="festa-summary" class="display summary-text">
+						200 unidades de salgadinhos sortidos, fritos na hora
+					</p>
+				</div>
+				<p class="display summary-price">A combinar</p>
+				<a
+					id="festa-order-link"
+					href={buildWhatsAppUrl(defaultMessage)}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn btn-whatsapp"
+				>
+					<Icon name="whatsapp" size={20} aria-hidden="true" />
+					<span>Pedir orçamento no WhatsApp</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.festa-campaign {
+		background: var(--gold);
+		color: var(--green-dark);
+	}
+
+	.festa-kicker {
+		color: var(--green-dark);
+	}
+
+	.festa-title {
+		margin-top: 12px;
+		font-size: clamp(2.8rem, 8vw, 6.4rem);
+		line-height: 0.94;
+	}
+
+	.festa-title .script {
+		font-size: 1.05em;
+	}
+
+	.festa-numbers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: clamp(28px, 6vw, 72px);
+		margin-top: 36px;
+	}
+
+	.festa-numbers .display {
+		font-size: clamp(1.7rem, 4vw, 2.9rem);
+		line-height: 1;
+	}
+
+	.festa-numbers span {
+		display: block;
+		margin-top: 6px;
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.festa-text {
+		margin-top: 28px;
+		max-width: 54ch;
+		font-size: 1.08rem;
+		line-height: 1.55;
+		color: #2c3a1e;
+	}
+
+	.festa-photo {
+		aspect-ratio: 16 / 6;
+		overflow: hidden;
+	}
+
+	.festa-photo-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.festa-builder {
+		background: var(--green-deep);
+		color: var(--cream);
+	}
+
+	.builder-title {
+		font-size: clamp(2rem, 4.8vw, 3.3rem);
+		line-height: 1;
+	}
+
+	.step {
+		margin-top: 38px;
+	}
+
+	.step-head {
+		display: flex;
+		align-items: baseline;
+		gap: 14px;
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+
+	.step-head .script {
+		font-size: 1.5em;
+	}
+
+	.step-number {
+		font-size: 2.4rem;
+		line-height: 1;
+		color: var(--gold);
+	}
+
+	.pill-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 18px;
+	}
+
+	.flavor-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 52px;
+		padding: 6px 20px 6px 6px;
+		border-radius: 999px;
+		border: 2px solid rgba(255, 247, 232, 0.28);
+		color: var(--cream);
+		font-weight: 700;
+		transition:
+			background-color 0.18s ease,
+			border-color 0.18s ease,
+			color 0.18s ease;
+	}
+
+	.flavor-pill:hover {
+		border-color: rgba(242, 183, 5, 0.7);
+	}
+
+	.flavor-pill[aria-pressed='true'] {
+		background: var(--gold);
+		border-color: var(--gold);
+		color: var(--gold-ink);
+	}
+
+	.pill-thumb {
+		display: block;
+		width: 40px;
+		height: 40px;
+		flex-shrink: 0;
+		overflow: hidden;
+		border-radius: 999px;
+		font-size: 1.05rem;
+	}
+
+	.pill-thumb-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.step .segmented {
+		margin-top: 18px;
+		flex-wrap: wrap;
+	}
+
+	.qty-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 14px;
+		margin-top: 18px;
+	}
+
+	.qty-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		min-height: 92px;
+		padding: 16px;
+		border-radius: 18px;
+		border: 2px solid rgba(255, 247, 232, 0.28);
+		background: rgba(13, 43, 22, 0.35);
+		color: var(--cream);
+		transition:
+			background-color 0.18s ease,
+			border-color 0.18s ease,
+			color 0.18s ease;
+	}
+
+	.qty-card:hover {
+		border-color: rgba(242, 183, 5, 0.7);
+	}
+
+	.qty-card[aria-pressed='true'] {
+		background: var(--gold);
+		border-color: var(--gold);
+		color: var(--gold-ink);
+	}
+
+	.qty-number {
+		font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+		line-height: 1;
+	}
+
+	.qty-caption {
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.stepper-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+		margin-top: 18px;
+	}
+
+	.stepper {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 4px;
+		border-radius: 999px;
+		background: rgba(255, 247, 232, 0.12);
+	}
+
+	.stepper button {
+		width: 44px;
+		height: 44px;
+		border-radius: 999px;
+		background: var(--gold);
+		color: var(--gold-ink);
+		font-size: 1.4rem;
+		font-weight: 800;
+		line-height: 1;
+	}
+
+	.stepper input {
+		width: 92px;
+		min-height: 44px;
+		border: 0;
+		background: transparent;
+		color: var(--cream);
+		text-align: center;
+		font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+		font-weight: 800;
+		font-size: 1.3rem;
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+
+	.stepper input::-webkit-outer-spin-button,
+	.stepper input::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	.stepper-hint {
+		color: var(--on-green-soft);
+		font-size: 0.92rem;
+	}
+
+	.festa-summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 22px;
+		margin-top: 40px;
+	}
+
+	.summary-label {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--green);
+	}
+
+	.summary-text {
+		margin-top: 6px;
+		font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+		line-height: 1.15;
+		color: var(--ink);
+	}
+
+	.summary-price {
+		font-size: 2rem;
+		line-height: 1;
+		color: var(--green);
+	}
+
+	@media (max-width: 820px) {
+		.festa-photo {
+			aspect-ratio: 4 / 3;
+		}
+
+		.qty-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.festa-summary .btn {
+			width: 100%;
+		}
+	}
+</style>
+
+<script>
+	import { PREPARATION_LABELS } from '../data/menu'
+	import type { PreparationType } from '../data/menu'
+	import { buildWhatsAppUrl, dispatchOrderUpdate } from '../data/site'
+
+	let quantity = 200
+	let custom = false
+	let preparation: PreparationType = 'frito'
+	let itemLabel = 'salgadinhos sortidos'
+	let hasPrep = true
+
+	const qtyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-festa-qty]'))
+	const itemButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-festa-item]'))
+	const customBox = document.getElementById('festa-custom-box')
+	const customInput = document.getElementById('festa-custom-qty') as HTMLInputElement | null
+	const customHint = document.getElementById('festa-custom-hint')
+	const stepDown = document.getElementById('festa-step-down')
+	const stepUp = document.getElementById('festa-step-up')
+	const prepBox = document.getElementById('festa-prep-box')
+	const prepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-festa-prep]'))
+	const summaryEl = document.getElementById('festa-summary')
+	const orderLink = document.getElementById('festa-order-link') as HTMLAnchorElement | null
+
+	function render(announce: boolean) {
+		const invalidCustom = custom && (!Number.isFinite(quantity) || quantity < 101)
+
+		qtyButtons.forEach((button) => {
+			const value = button.dataset.festaQty
+			const selected = custom ? value === 'outra' : Number(value) === quantity
+			button.setAttribute('aria-pressed', String(selected))
+		})
+		itemButtons.forEach((button) => {
+			button.setAttribute('aria-pressed', String(button.dataset.festaItem === itemLabel))
+		})
+		if (customBox) customBox.hidden = !custom
+		if (prepBox) prepBox.hidden = !hasPrep
+		prepButtons.forEach((button) =>
+			button.setAttribute('aria-pressed', String(button.dataset.festaPrep === preparation))
+		)
+		if (customHint) {
+			customHint.textContent = invalidCustom
+				? 'Para encomenda de festa, a quantidade precisa ser maior que 100.'
+				: 'Acima de 100 unidades o valor é a combinar com a Drica.'
+		}
+		if (customInput) customInput.setAttribute('aria-invalid', String(invalidCustom))
+
+		const prepText = hasPrep ? (preparation === 'frito' ? 'fritos na hora' : 'congelados') : ''
+		const summary = invalidCustom
+			? 'Informe uma quantidade maior que 100 para pedir o orçamento'
+			: `${quantity} unidades de ${itemLabel}${prepText ? `, ${prepText}` : ''}`
+		const message = hasPrep
+			? `Oi, Drica! Quero um orçamento de encomenda para festa: ${quantity} unidades de ${itemLabel} (${PREPARATION_LABELS[preparation]}). Pode me passar o valor e combinar a data?`
+			: `Oi, Drica! Quero um orçamento de encomenda para festa: ${quantity} unidades de ${itemLabel}. Pode me passar o valor e combinar a data?`
+		const url = buildWhatsAppUrl(message)
+
+		if (summaryEl) summaryEl.textContent = summary
+		if (orderLink) {
+			orderLink.href = url
+			orderLink.setAttribute('aria-disabled', String(invalidCustom))
+			orderLink.setAttribute(
+				'aria-label',
+				invalidCustom
+					? 'Informe uma quantidade maior que 100 para pedir o orçamento'
+					: `Pedir orçamento de ${quantity} unidades de ${itemLabel} no WhatsApp`
+			)
+		}
+
+		if (announce && !invalidCustom) {
+			dispatchOrderUpdate({
+				label: `${quantity} un. de ${itemLabel} para festa`,
+				priceLabel: 'A combinar',
+				url
+			})
+		}
+	}
+
+	qtyButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const value = button.dataset.festaQty
+			if (value === 'outra') {
+				custom = true
+				quantity = Number(customInput?.value ?? 150)
+			} else {
+				custom = false
+				quantity = Number(value)
+			}
+			render(true)
+		})
+	})
+	itemButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			itemLabel = button.dataset.festaItem ?? itemLabel
+			hasPrep = button.dataset.hasPrep !== 'false'
+			render(true)
+		})
+	})
+	customInput?.addEventListener('input', () => {
+		quantity = Number(customInput.value)
+		render(true)
+	})
+	stepDown?.addEventListener('click', () => {
+		quantity = Math.max(101, (Number.isFinite(quantity) ? quantity : 150) - 10)
+		if (customInput) customInput.value = String(quantity)
+		render(true)
+	})
+	stepUp?.addEventListener('click', () => {
+		quantity = (Number.isFinite(quantity) ? quantity : 150) + 10
+		if (customInput) customInput.value = String(quantity)
+		render(true)
+	})
+	prepButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			preparation = button.dataset.festaPrep as PreparationType
+			render(true)
+		})
+	})
+
+	render(false)
+</script>

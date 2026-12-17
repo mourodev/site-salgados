@@ -1,0 +1,529 @@
+---
+import { Picture } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
+import { SALGADINHO_FLAVORS, formatBRL, getCategory } from '../data/menu'
+import { buildWhatsAppUrl } from '../data/site'
+
+const salgadinhos = getCategory('salgadinhos')
+const defaultPrice = salgadinhos.prices.frito[100]
+const defaultMessage = `Oi, Drica! Quero montar meu cento: 100 unidades sortidas (mix da Drica, Fritos na hora) - ${formatBRL(defaultPrice)}.`
+---
+
+<section id="monte-seu-cento" class="monte section">
+	<div class="wrap monte-grid">
+		<div class="monte-main">
+			<p class="kicker">Sortido do seu jeito</p>
+			<h2 class="display">Monte seu <span class="script script-gold">cento</span></h2>
+			<p class="monte-intro">
+				Ou a Drica monta o mix equilibrado, ou você marca os sabores que entram e ela distribui. Sem
+				precisar definir quantidade por sabor.
+			</p>
+
+			<p class="monte-question display" id="monte-flavors-label">Quais sabores entram?</p>
+			<div class="segmented monte-modes" role="group" aria-label="Como quer o sortido">
+				<button type="button" aria-pressed="true" data-mode-btn="drica">Sortido da Drica</button>
+				<button type="button" aria-pressed="false" data-mode-btn="escolho">
+					Eu escolho os sabores
+				</button>
+			</div>
+
+			<div id="monte-flavors">
+				<div class="flavor-grid" role="group" aria-labelledby="monte-flavors-label">
+					{
+						SALGADINHO_FLAVORS.map((flavor) => (
+							<button
+								type="button"
+								aria-pressed="true"
+								data-flavor-chip={flavor.id}
+								data-flavor-name={flavor.name}
+								class="flavor-card"
+							>
+								<span class="flavor-check" aria-hidden="true">
+									<svg
+										viewBox="0 0 24 24"
+										width="16"
+										height="16"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="3.2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="M4 12.5 9.5 18 20 6" />
+									</svg>
+								</span>
+								<span class="flavor-photo">
+									<Picture
+										src={flavor.image}
+										alt={flavor.imageAlt}
+										formats={['avif', 'webp']}
+										widths={[320, 640]}
+										sizes="(max-width: 820px) 42vw, 240px"
+										loading="lazy"
+										decoding="async"
+										class="flavor-photo-img"
+									/>
+								</span>
+								<span class="flavor-name display">{flavor.name}</span>
+								<span class="flavor-state" data-flavor-state>
+									entra no mix
+								</span>
+							</button>
+						))
+					}
+				</div>
+				<p id="monte-flavor-hint" class="monte-hint" aria-live="polite">
+					Todos os sabores da casa entram no mix montado pela Drica.
+				</p>
+			</div>
+		</div>
+
+		<aside class="cream-card monte-summary" aria-label="Resumo do seu cento">
+			<p class="summary-kicker">Seu cento</p>
+			<p class="summary-count">
+				<span id="monte-count" class="display">7</span>
+				<span id="monte-count-label">sabores no mix</span>
+			</p>
+			<p id="monte-summary" class="summary-text" aria-live="polite">
+				100 unidades sortidas, mix da Drica, fritos na hora
+			</p>
+			<p id="monte-detail" class="summary-detail">A Drica monta o mix com os sabores da casa.</p>
+
+			<div class="summary-rows">
+				<div class="summary-row">
+					<span>Preparo</span>
+					<div class="segmented segmented-on-cream" role="group" aria-label="Preparo do cento">
+						<button type="button" aria-pressed="true" data-monte-prep="frito">Fritos</button>
+						<button type="button" aria-pressed="false" data-monte-prep="congelado">
+							Congelados
+						</button>
+					</div>
+				</div>
+				<div class="summary-row">
+					<span>Quantidade</span>
+					<div class="segmented segmented-on-cream" role="group" aria-label="Quantidade do cento">
+						{
+							salgadinhos.quantities.map((quantity) => (
+								<button
+									type="button"
+									aria-pressed={quantity === 100 ? 'true' : 'false'}
+									data-monte-qty={quantity}
+								>
+									{quantity}
+								</button>
+							))
+						}
+					</div>
+				</div>
+				<div class="summary-row summary-total-row">
+					<span>Total</span>
+					<span id="monte-total" class="display summary-total">{formatBRL(defaultPrice)}</span>
+				</div>
+			</div>
+
+			<a
+				id="monte-order-link"
+				href={buildWhatsAppUrl(defaultMessage)}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-whatsapp summary-cta"
+			>
+				<Icon name="whatsapp" size={20} aria-hidden="true" />
+				<span>Pedir meu cento no WhatsApp</span>
+			</a>
+			<p class="summary-note">Pagamento e entrega combinados no WhatsApp.</p>
+		</aside>
+	</div>
+</section>
+
+<style>
+	.monte {
+		background: radial-gradient(circle at -8% -6%, rgba(242, 183, 5, 0.05), transparent 40%),
+			var(--green);
+		color: var(--cream);
+	}
+
+	.monte-grid {
+		display: grid;
+		grid-template-columns: 1.25fr 0.75fr;
+		gap: clamp(28px, 4vw, 52px);
+		align-items: start;
+	}
+
+	.monte-main h2 {
+		margin-top: 10px;
+	}
+
+	.monte-intro {
+		margin-top: 14px;
+		max-width: 34rem;
+		color: var(--on-green-soft);
+		line-height: 1.55;
+	}
+
+	.monte-question {
+		margin-top: 34px;
+		font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+	}
+
+	.monte-modes {
+		margin-top: 16px;
+		flex-wrap: wrap;
+	}
+
+	.flavor-grid {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		gap: 14px;
+		margin-top: 20px;
+	}
+
+	.flavor-card {
+		grid-column: span 2;
+	}
+
+	.flavor-card:last-child {
+		grid-column: 3 / span 2;
+	}
+
+	.flavor-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 12px;
+		border-radius: 18px;
+		border: 2px solid rgba(255, 247, 232, 0.28);
+		background: rgba(13, 43, 22, 0.35);
+		color: var(--cream);
+		text-align: left;
+		transition:
+			border-color 0.18s ease,
+			background-color 0.18s ease;
+	}
+
+	.flavor-card:hover:not(:disabled) {
+		border-color: rgba(242, 183, 5, 0.7);
+	}
+
+	.flavor-card:disabled {
+		cursor: default;
+		opacity: 1;
+	}
+
+	.flavor-card[aria-pressed='true'] {
+		border-color: var(--gold);
+		background: rgba(242, 183, 5, 0.14);
+	}
+
+	.flavor-check {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 999px;
+		border: 2px solid rgba(255, 247, 232, 0.9);
+		color: transparent;
+		background: rgba(13, 43, 22, 0.55);
+		box-shadow: 0 0 0 2px rgba(13, 43, 22, 0.35);
+		transition:
+			background-color 0.18s ease,
+			color 0.18s ease,
+			border-color 0.18s ease;
+	}
+
+	.flavor-card[aria-pressed='true'] .flavor-check {
+		background: var(--gold);
+		border-color: var(--gold);
+		color: var(--gold-ink);
+	}
+
+	.flavor-photo {
+		display: block;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: 12px;
+		font-size: 2.2rem;
+	}
+
+	.flavor-photo-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.flavor-name {
+		font-size: 1.05rem;
+		line-height: 1.15;
+	}
+
+	.flavor-card[aria-pressed='true'] .flavor-name {
+		color: var(--gold);
+	}
+
+	.flavor-state {
+		font-size: 0.85rem;
+		color: var(--on-green-desc);
+	}
+
+	.flavor-card[aria-pressed='true'] .flavor-state {
+		color: var(--gold);
+		font-weight: 700;
+	}
+
+	.monte-hint {
+		margin-top: 16px;
+		color: var(--on-green-soft);
+	}
+
+	.monte-summary {
+		position: sticky;
+		top: 96px;
+		border-radius: 22px;
+		padding: 24px;
+	}
+
+	.summary-kicker {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--green);
+	}
+
+	.summary-count {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		margin-top: 10px;
+		color: var(--green);
+		font-weight: 700;
+	}
+
+	.summary-count .display {
+		font-size: clamp(2.4rem, 4vw, 3.4rem);
+		line-height: 1;
+	}
+
+	.summary-text {
+		margin-top: 12px;
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--ink);
+	}
+
+	.summary-detail {
+		margin-top: 6px;
+		font-size: 0.92rem;
+		color: #4a5243;
+		line-height: 1.45;
+	}
+
+	.summary-rows {
+		margin-top: 18px;
+	}
+
+	.summary-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding-block: 14px;
+		border-top: 1px solid var(--cream-line);
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	.summary-row .segmented > button {
+		padding-inline: 14px;
+	}
+
+	.summary-total {
+		font-size: 2rem;
+		line-height: 1;
+		color: var(--green);
+	}
+
+	.summary-cta {
+		width: 100%;
+		margin-top: 18px;
+	}
+
+	.summary-note {
+		margin-top: 12px;
+		text-align: center;
+		font-size: 0.9rem;
+		color: #4a5243;
+	}
+
+	@media (max-width: 820px) {
+		.monte-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.flavor-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.flavor-card {
+			grid-column: span 1;
+		}
+
+		.flavor-card:last-child {
+			grid-column: span 2;
+		}
+
+		.monte-summary {
+			position: static;
+		}
+	}
+</style>
+
+<script>
+	import { PREPARATION_LABELS, formatBRL, getCategory } from '../data/menu'
+	import type { PreparationType } from '../data/menu'
+	import { buildWhatsAppUrl, dispatchOrderUpdate } from '../data/site'
+
+	type Mode = 'drica' | 'escolho'
+
+	const prices = getCategory('salgadinhos').prices
+	let mode: Mode = 'drica'
+	let preparation: PreparationType = 'frito'
+	let quantity = 100
+	const chosen = new Set<string>(
+		Array.from(document.querySelectorAll<HTMLElement>('[data-flavor-chip]'))
+			.map((chip) => chip.dataset.flavorChip)
+			.filter((id): id is string => Boolean(id))
+	)
+
+	const flavorsBox = document.getElementById('monte-flavors')
+	const countEl = document.getElementById('monte-count')
+	const countLabelEl = document.getElementById('monte-count-label')
+	const hintEl = document.getElementById('monte-flavor-hint')
+	const summaryEl = document.getElementById('monte-summary')
+	const detailEl = document.getElementById('monte-detail')
+	const totalEl = document.getElementById('monte-total')
+	const orderLink = document.getElementById('monte-order-link') as HTMLAnchorElement | null
+	const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]'))
+	const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-flavor-chip]'))
+	const prepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-monte-prep]'))
+	const qtyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-monte-qty]'))
+
+	function render(announce: boolean) {
+		const price = prices[preparation][quantity]
+		const prepText = preparation === 'frito' ? 'fritos na hora' : 'congelados'
+		const chosenNames = chips
+			.filter((chip) => chip.dataset.flavorChip && chosen.has(chip.dataset.flavorChip))
+			.map((chip) => chip.dataset.flavorName ?? '')
+		const needsFlavor = mode === 'escolho' && chosenNames.length === 0
+
+		modeButtons.forEach((button) =>
+			button.setAttribute('aria-pressed', String(button.dataset.modeBtn === mode))
+		)
+		if (flavorsBox) flavorsBox.hidden = false
+		chips.forEach((chip) => {
+			const selected =
+				mode === 'drica' || Boolean(chip.dataset.flavorChip && chosen.has(chip.dataset.flavorChip))
+			chip.disabled = mode === 'drica'
+			chip.setAttribute('aria-pressed', String(selected))
+			const stateEl = chip.querySelector('[data-flavor-state]')
+			if (stateEl) stateEl.textContent = selected ? 'entra no mix' : 'toca para entrar'
+		})
+		const mixCount = mode === 'drica' ? chips.length : chosenNames.length
+		if (countEl) countEl.textContent = String(mixCount)
+		if (countLabelEl) {
+			countLabelEl.textContent = mixCount === 1 ? 'sabor no mix' : 'sabores no mix'
+		}
+		if (hintEl) {
+			hintEl.textContent =
+				mode === 'drica'
+					? 'Todos os sabores da casa entram no mix montado pela Drica.'
+					: needsFlavor
+						? 'Toque em pelo menos um sabor para montar o seu mix.'
+						: `Entram: ${chosenNames.join(', ')}. A Drica distribui as quantidades.`
+		}
+		prepButtons.forEach((button) =>
+			button.setAttribute('aria-pressed', String(button.dataset.montePrep === preparation))
+		)
+		qtyButtons.forEach((button) =>
+			button.setAttribute('aria-pressed', String(Number(button.dataset.monteQty) === quantity))
+		)
+
+		const summary =
+			mode === 'drica'
+				? `${quantity} unidades sortidas, mix da Drica, ${prepText}`
+				: needsFlavor
+					? `${quantity} unidades sortidas, ${prepText} — escolha os sabores`
+					: `${quantity} unidades sortidas (${chosenNames.join(', ')}), ${prepText}`
+		const detail =
+			mode === 'drica'
+				? 'A Drica monta o mix com os sabores da casa.'
+				: needsFlavor
+					? 'Marque os sabores que você quer no mix.'
+					: 'Você escolheu os sabores; a Drica distribui o mix.'
+		const message =
+			mode === 'drica'
+				? `Oi, Drica! Quero montar meu cento: ${quantity} unidades sortidas (mix da Drica, ${PREPARATION_LABELS[preparation]}) - ${formatBRL(price)}.`
+				: `Oi, Drica! Quero montar meu cento: ${quantity} unidades sortidas com ${chosenNames.join(', ')} (${PREPARATION_LABELS[preparation]}) - ${formatBRL(price)}.`
+		const url = buildWhatsAppUrl(message)
+
+		if (summaryEl) summaryEl.textContent = summary
+		if (detailEl) detailEl.textContent = detail
+		if (totalEl) {
+			totalEl.textContent = formatBRL(price)
+			totalEl.classList.remove('price-bump')
+			void totalEl.offsetWidth
+			totalEl.classList.add('price-bump')
+		}
+		if (orderLink) {
+			orderLink.href = url
+			orderLink.setAttribute('aria-disabled', String(needsFlavor))
+			orderLink.setAttribute(
+				'aria-label',
+				needsFlavor
+					? 'Escolha pelo menos um sabor para pedir'
+					: `Pedir ${summary} por ${formatBRL(price)} no WhatsApp`
+			)
+		}
+
+		if (announce && !needsFlavor) {
+			dispatchOrderUpdate({ label: summary, priceLabel: formatBRL(price), url })
+		}
+	}
+
+	modeButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			mode = button.dataset.modeBtn as Mode
+			render(true)
+		})
+	})
+	chips.forEach((chip) => {
+		chip.addEventListener('click', () => {
+			const id = chip.dataset.flavorChip
+			if (!id) return
+			if (chosen.has(id)) chosen.delete(id)
+			else chosen.add(id)
+			render(true)
+		})
+	})
+	prepButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			preparation = button.dataset.montePrep as PreparationType
+			render(true)
+		})
+	})
+	qtyButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			quantity = Number(button.dataset.monteQty)
+			render(true)
+		})
+	})
+
+	render(false)
+</script>

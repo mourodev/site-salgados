@@ -3,55 +3,127 @@ import { SITE } from '../data/site'
 
 const steps = [
 	{
-		number: '01',
-		title: 'Escolha o sabor e a quantidade',
+		number: '1',
+		title: 'Escolha no cardápio',
 		description:
-			'Veja no cardápio acima se quer fritos ou congelados e escolha 25, 50 ou 100 unidades.'
+			'Salgadinhos, mini pastel ou mini churros, ou monte seu cento sortido do seu jeito.'
 	},
 	{
-		number: '02',
+		number: '2',
 		title: 'Mande no WhatsApp',
-		description:
-			'Ao tocar em "Pedir este", a mensagem já abre preenchida com o seu pedido para agilizar.'
+		description: 'O botão já abre a conversa com o pedido preenchido, direto com a Drica.'
 	},
 	{
-		number: '03',
+		number: '3',
 		title: 'Retire ou combine a entrega',
-		description: 'Acertamos juntos o horário para você buscar em Santa Cruz ou combinar a entrega.'
+		description: 'Vocês acertam o dia, o horário e o pagamento na conversa.'
 	}
+] as const
+
+const facts = [
+	{ label: 'Formas de pagamento', value: SITE.serviceInfo.paymentMethods },
+	{ label: 'Retirada e entrega', value: SITE.serviceInfo.delivery },
+	{ label: 'Horários', value: SITE.serviceInfo.hours }
 ] as const
 ---
 
-<section id="como-pedir" class="border-y border-green/10 bg-paper py-14 sm:py-20">
-	<div class="mx-auto max-w-6xl px-4 sm:px-6">
-		<div class="max-w-xl">
-			<h2 class="font-display text-3xl font-bold text-green sm:text-4xl">Como pedir</h2>
-			<p class="mt-2.5 text-base text-ink-muted sm:text-lg">Direto pelo WhatsApp, sem cadastro.</p>
-		</div>
+<section id="como-pedir" class="how section">
+	<div class="wrap">
+		<p class="kicker">Sem cadastro, sem complicação</p>
+		<h2 class="display">Como <span class="script script-gold">pedir</span></h2>
 
-		<ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+		<ol class="steps">
 			{
 				steps.map((step) => (
-					<li class="flex flex-col rounded-[22px] border border-green/10 bg-cream/65 p-6 shadow-sm">
-						<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-green font-display text-sm font-bold text-cream">
-							{step.number}
-						</span>
-						<h3 class="mt-4 font-display text-xl font-bold text-green">{step.title}</h3>
-						<p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
-							{step.description}
-						</p>
+					<li>
+						<span class="display step-number">{step.number}</span>
+						<h3 class="display">{step.title}</h3>
+						<p>{step.description}</p>
 					</li>
 				))
 			}
 		</ol>
 
-		<div class="mt-8 rounded-[22px] border border-green/15 bg-lime/45 p-5 text-sm text-ink sm:p-6">
-			<p class="font-semibold text-green">Combinados do pedido</p>
-			<ul class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-				<li>{SITE.serviceInfo.leadTime}</li>
-				<li>{SITE.serviceInfo.delivery}</li>
-				<li>{SITE.serviceInfo.minimumAndDeposit}</li>
-			</ul>
-		</div>
+		<dl class="facts">
+			{
+				facts.map((fact) => (
+					<div>
+						<dt>{fact.label}</dt>
+						<dd>{fact.value}</dd>
+					</div>
+				))
+			}
+		</dl>
 	</div>
 </section>
+
+<style>
+	.how {
+		background: var(--green-dark);
+		color: var(--cream);
+	}
+
+	.how h2 {
+		margin-top: 10px;
+	}
+
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(24px, 4vw, 48px);
+		margin: 44px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.steps li {
+		border-top: 3px solid var(--gold);
+		padding-top: 20px;
+	}
+
+	.step-number {
+		font-size: 2.4rem;
+		line-height: 1;
+		color: var(--gold);
+	}
+
+	.steps h3 {
+		margin-top: 12px;
+		font-size: 1.3rem;
+		line-height: 1.15;
+	}
+
+	.steps p {
+		margin-top: 8px;
+		color: var(--on-green-soft);
+		line-height: 1.55;
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(24px, 4vw, 48px);
+		margin-top: 40px;
+	}
+
+	.facts dt {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--gold);
+	}
+
+	.facts dd {
+		margin-top: 8px;
+		font-weight: 700;
+		line-height: 1.45;
+	}
+
+	@media (max-width: 820px) {
+		.steps,
+		.facts {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

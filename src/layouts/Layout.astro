@@ -9,7 +9,7 @@ interface Props {
 
 const {
 	title = `${SITE.name} | Salgadinhos caseiros em Santa Cruz, RJ`,
-	description = 'Salgadinhos caseiros fritos na hora ou congelados em Santa Cruz, RJ. Coxinha, quibe, bolinha de queijo, mini pizza, croquete e enroladinho. Peça pelo WhatsApp.'
+	description = 'Salgadinhos caseiros, mini pastel e mini churros em Santa Cruz, RJ. Cento frito por R$ 50, monte seu cento sortido ou encomende para a festa pelo WhatsApp.'
 } = Astro.props
 
 const canonicalUrl = new URL('/', SITE.url).toString()
@@ -25,7 +25,8 @@ const structuredData = {
 	telephone: SITE.phoneRaw,
 	email: SITE.email,
 	servesCuisine: 'Salgados brasileiros caseiros',
-	priceRange: 'R$ 10 - R$ 45',
+	priceRange: 'R$ 15 - R$ 50',
+	paymentAccepted: 'Dinheiro, Pix, Cartão de crédito, Cartão de débito',
 	address: {
 		'@type': 'PostalAddress',
 		streetAddress: 'Conjunto Guandu Velho, João 23',
@@ -45,7 +46,7 @@ const structuredData = {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
-		<meta name="theme-color" content="#FFF7E8" />
+		<meta name="theme-color" content="#0d2b16" />
 		<meta name="generator" content={Astro.generator} />
 
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -76,17 +77,15 @@ const structuredData = {
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
 		/>
 
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
-	<body
-		class="bg-cream font-sans leading-relaxed text-ink antialiased selection:bg-lime selection:text-ink"
-	>
+	<body class="font-sans leading-relaxed antialiased">
 		<a
 			href="#conteudo-principal"
-			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-green focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream focus:shadow-lg"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
 		>
 			Pular para o conteúdo
 		</a>
